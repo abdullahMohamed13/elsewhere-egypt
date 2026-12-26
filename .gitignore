@@ -6,6 +6,8 @@ node_modules/
 # Next.js output
 .next/
 out/
+.open-next/
+.wrangler/
 build/
 dist/
 .vercel/
@@ -19,6 +21,7 @@ yarn-debug.log*
 # Local environment variables
 .env*
 !.env.example
+.dev.vars
 
 # TypeScript and test artifacts
 *.tsbuildinfo

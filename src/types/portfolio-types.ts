@@ -6,7 +6,7 @@ export type BrandLogo = { name: string; mark?: BrandMark; type?: "sans" | "serif
 
 export type StudioStat = { value: number; prefix?: string; suffix?: string; decimals?: number; label: string }
 
-export type ServiceArtwork = "brand" | "product" | "site" | "code" | "system"
+export type ServiceArtwork = "journey" | "culture" | "food" | "nature"
 
 export type StudioService = { title: string; text: string; tags: string[]; time: string; art?: ServiceArtwork }
 

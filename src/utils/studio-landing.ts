@@ -13,10 +13,10 @@ export function planPrice(plan: PricingPlan, quarterly: boolean) {
 
 export const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim())
 
-/** Splits manifesto text into words and inline pictures: `[team]`, `[chart]`, and `[leaf]`. */
+/** Splits manifesto text into words and inline pictures: `[team]`, `[route]`, and `[leaf]`. */
 export function manifestoParts(text: string) {
   return text.split(/\s+/).filter(Boolean).map((token) => {
-    const match = token.match(/^\[(team|chart|leaf)\]$/)
+    const match = token.match(/^\[(team|route|leaf)\]$/)
     return match ? { pic: match[1], word: "" } : { pic: "", word: token }
   })
 }

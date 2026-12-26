@@ -3,7 +3,6 @@
 import * as React from "react"
 import { gsap } from "gsap"
 import type { CaseStudy, BrandLogo, BrandMark, ServiceArtwork } from "@/src/types/portfolio-types"
-import { BrandServiceIcon, CodeServiceIcon, ProductServiceIcon, SiteServiceIcon, SystemServiceIcon } from "@/src/assets/icons"
 import { CONDENSE, NBSP } from "@/src/data/studio-landing"
 import { mulberry32 } from "./canopy"
 
@@ -89,24 +88,31 @@ export function WordMorph({ words, still }: { words: string[]; still: boolean })
   const [i, setI] = React.useState(0)
   const box = React.useRef(null as HTMLSpanElement | null)
   const word = React.useRef(null as HTMLSpanElement | null)
+  const measure = React.useRef(null as HTMLSpanElement | null)
   const paused = React.useRef(false)
   const first = React.useRef(true)
 
   useIso(() => {
     const b = box.current
     const w = word.current
-    if (!b || !w) return
-    const width = w.offsetWidth * CONDENSE
+    const m = measure.current
+    if (!b || !w || !m) return
+    const current = m.children.item(i) as HTMLElement | null
+    if (!current) return
+    const width = current.offsetWidth * CONDENSE
     if (first.current || still) {
       first.current = false
       b.style.width = width + "px"
       return
     }
+    gsap.to(b, { width, duration: 0.58, ease: "power3.inOut", overwrite: "auto" })
     const ctx = gsap.context(() => {
-      gsap.to(b, { width, duration: 0.7, ease: "expo.inOut" })
       gsap.fromTo(w.children, { yPercent: 105, rotateX: -80, opacity: 0, filter: "blur(6px)" }, { yPercent: 0, rotateX: 0, opacity: 1, filter: "blur(0px)", duration: 0.9, stagger: 0.045, ease: "expo.out", delay: 0.12, clearProps: "filter" })
     })
-    return () => ctx.revert()
+    return () => {
+      ctx.revert()
+      gsap.killTweensOf(b)
+    }
   }, [i, still])
 
   React.useEffect(() => {
@@ -128,14 +134,19 @@ export function WordMorph({ words, still }: { words: string[]; still: boolean })
     return () => window.clearInterval(t)
   }, [still, words.length])
 
-  // resize with the font (it scales with the viewport)
+  // Re-measure each word when the font changes size, then keep the active slot fitted.
   React.useEffect(() => {
     const ro = new ResizeObserver(() => {
-      if (box.current && word.current) box.current.style.width = word.current.offsetWidth * CONDENSE + "px"
+      const b = box.current
+      const m = measure.current
+      const current = m?.children.item(i) as HTMLElement | null | undefined
+      if (b && current) {
+        gsap.to(b, { width: current.offsetWidth * CONDENSE, duration: 0.2, ease: "power2.out", overwrite: "auto" })
+      }
     })
-    if (word.current) ro.observe(word.current)
+    if (measure.current) ro.observe(measure.current)
     return () => ro.disconnect()
-  }, [i])
+  }, [i, words.length])
 
   return (
     <span className="ovs-morph" ref={box} onPointerEnter={() => (paused.current = true)} onPointerLeave={() => (paused.current = false)}>
@@ -143,6 +154,15 @@ export function WordMorph({ words, still }: { words: string[]; still: boolean })
         {Array.from(words[i] || "").map((ch, k) => (
           <span key={k} className="ovs-ch">
             {ch === " " ? NBSP : ch}
+          </span>
+        ))}
+      </span>
+      <span className="ovs-morph-measure" ref={measure} aria-hidden="true">
+        {words.map((value, index) => (
+          <span className="ovs-morph-word" key={index}>
+            {Array.from(value).map((ch, k) => (
+              <span key={k} className="ovs-ch">{ch}</span>
+            ))}
           </span>
         ))}
       </span>
@@ -200,17 +220,58 @@ export function Magnet({ children, className, onClick, href, label }: { children
 /* ------------------------------------------------------- service previews */
 
 export function ServiceArt({ art }: { art?: ServiceArtwork }) {
+  const common = { className: "ovs-svg", viewBox: "0 0 240 160", "aria-hidden": true as const }
   switch (art) {
-    case "brand":
-      return <BrandServiceIcon />
-    case "product":
-      return <ProductServiceIcon />
-    case "site":
-      return <SiteServiceIcon />
-    case "code":
-      return <CodeServiceIcon />
+    case "culture":
+      return (
+        <svg {...common}>
+          <rect width="240" height="160" fill="var(--ovs-soft)" />
+          <circle cx="190" cy="35" r="19" fill="var(--ovs-accent)" opacity=".7" />
+          <path d="M0 130h240v30H0z" fill="var(--ovs-leaf2)" />
+          <path d="M26 130V77l34-25 34 25v53M116 130V66l40-31 40 31v64" fill="var(--ovs-card)" stroke="var(--ovs-bark)" strokeWidth="3" />
+          <path d="M42 130V91h17v39m37 0V91h17v39m22 0V78h21v52m21 0V78h21v52" fill="var(--ovs-accent)" opacity=".72" />
+          <path d="M20 130h200" stroke="var(--ovs-bark)" strokeWidth="3" />
+        </svg>
+      )
+    case "food":
+      return (
+        <svg {...common}>
+          <rect width="240" height="160" fill="var(--ovs-soft)" />
+          <path d="M0 118h240v42H0z" fill="var(--ovs-leaf2)" opacity=".65" />
+          <path d="M27 122h186l-12-53H39z" fill="var(--ovs-card)" stroke="var(--ovs-bark)" strokeWidth="3" />
+          <path d="M53 122l-9 38m144-38 9 38" stroke="var(--ovs-bark)" strokeWidth="4" />
+          <ellipse cx="120" cy="83" rx="43" ry="25" fill="var(--ovs-accent)" />
+          <ellipse cx="120" cy="79" rx="34" ry="18" fill="var(--ovs-card)" />
+          <circle cx="107" cy="77" r="8" fill="var(--ovs-soft)"/><circle cx="128" cy="86" r="7" fill="var(--ovs-leaf2)"/><circle cx="137" cy="71" r="5" fill="var(--ovs-accent)" />
+          <path d="M65 52c0-13 10-23 23-23s23 10 23 23m13 0c0-13 10-23 23-23s23 10 23 23" fill="none" stroke="var(--ovs-bark)" strokeWidth="3" />
+        </svg>
+      )
+    case "nature":
+      return (
+        <svg {...common}>
+          <rect width="240" height="160" fill="var(--ovs-soft)" />
+          <circle cx="187" cy="36" r="20" fill="var(--ovs-accent)" opacity=".7" />
+          <path d="M0 112 63 53l52 56 40-44 85 65v30H0z" fill="var(--ovs-bark)" opacity=".6" />
+          <path d="m0 126 70-48 49 40 39-33 82 51v24H0z" fill="var(--ovs-accent)" opacity=".78" />
+          <path d="M0 133c42-10 70 10 112 0s74-9 128 1v26H0z" fill="var(--ovs-leaf2)" />
+          <path d="M38 125c7-24 10-41 8-58m0 28c-15-3-22-10-27-20m28 8c13-5 19-13 22-24m110 66c4-20 3-35-2-48m2 29c-11-3-17-9-21-17m20 8c10-4 15-10 18-18" fill="none" stroke="var(--ovs-bark)" strokeWidth="4" strokeLinecap="round" />
+          <path d="M28 80c-12-9-18-7-20-1 8 8 14 8 20 1m24-10c4-13 11-16 17-12-2 11-8 16-17 12m104 45c-9-8-15-7-18-1 7 8 12 8 18 1m18-25c3-12 10-15 15-11-1 10-7 14-15 11" fill="var(--ovs-leaf2)" />
+        </svg>
+      )
+    case "journey":
     default:
-      return <SystemServiceIcon />
+      return (
+        <svg {...common}>
+          <rect width="240" height="160" fill="var(--ovs-soft)" />
+          <circle cx="188" cy="34" r="19" fill="var(--ovs-accent)" opacity=".72" />
+          <path d="M0 122 48 89l35 23 42-55 42 50 29-20 44 31v42H0z" fill="var(--ovs-leaf2)" opacity=".75" />
+          <path d="M0 139h240v21H0z" fill="var(--ovs-bark)" opacity=".56" />
+          <path d="M25 128c28-26 45 9 69-10s39 8 60-12 31 5 60-10" fill="none" stroke="var(--ovs-card)" strokeWidth="5" strokeLinecap="round" strokeDasharray="2 9" />
+          <path d="M44 63a25 25 0 1 1 50 0c0 20-25 42-25 42S44 83 44 63z" fill="var(--ovs-accent)" />
+          <circle cx="69" cy="62" r="8" fill="var(--ovs-card)" />
+          <path d="m158 36 8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="var(--ovs-card)" stroke="var(--ovs-bark)" strokeWidth="2" />
+        </svg>
+      )
   }
 }
 

@@ -3,7 +3,6 @@
 import { Arrow } from "@/src/assets/icons"
 import { Canopy, PhotoCanopy } from "@/src/components/studio-landing/canopy"
 import { Magnet } from "@/src/components/studio-landing/visuals"
-import { DEFAULT_CTA } from "@/src/data/studio-landing"
 import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "cta" | "usePhoto" | "photo" | "season" | "scheme" | "seed" | "palette" | "uid" | "email" | "copied" | "hasBookingHandler" | "book" | "copyEmail">
@@ -19,12 +18,12 @@ export default function FinaleSection(props: Props) {
                 {usePhoto ? <PhotoCanopy src={photo as string} season={season} scheme={scheme} turn /> : <Canopy seed={seed + 31} scheme={scheme} palette={pal} lazy />}
                 <div className="ovs-fin-copy">
                   <h2 id={uid + "cta"} className="ovs-fin-h">
-                    {cta.title || DEFAULT_CTA.title}
+                    {cta.title || ""}
                   </h2>
-                  <p>{cta.text || DEFAULT_CTA.text}</p>
+                  <p>{cta.text || ""}</p>
                   <div className="ovs-fin-actions">
                     <Magnet className="ovs-btn ovs-btn-dark ovs-btn-xl" href={"mailto:" + email} onClick={hasBookingHandler ? book("finale") : undefined}>
-                      <span>{cta.button || DEFAULT_CTA.button}</span>
+                      <span>{cta.button || ""}</span>
                       <Arrow />
                     </Magnet>
                     <button type="button" className="ovs-btn ovs-btn-glass ovs-btn-xl" onClick={copyEmail}>

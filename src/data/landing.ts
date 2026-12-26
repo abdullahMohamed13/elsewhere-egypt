@@ -19,10 +19,9 @@ export const landingContent: Omit<StudioLandingProps, "onBook"> = {
 	status: "Small-group journeys across Egypt",
 	hero: {
 		lead: "Egypt,",
-		words: ["closer", "unhurried", "curiously", "together"],
+		words: ["closer", "richer", "warmer", "wilder"],
 		tail: "than you imagined.",
 		trusted: "Small groups · Local hosts · Thoughtful routes",
-		cue: "Find your way elsewhere",
 	},
 	logos: [
 		{ name: "Culture", mark: "leaf", type: "serif" },
@@ -33,7 +32,7 @@ export const landingContent: Omit<StudioLandingProps, "onBook"> = {
 	newsletter: false,
 	manifesto: {
 		kicker: "A different way to see Egypt",
-		text: "Egypt is more than its familiar landmarks. We make room for the stories, [chart] tables, landscapes and everyday encounters that bring a place into focus.",
+		text: "Egypt is more than its familiar landmarks. We make room for the stories, [route] tables, landscapes and everyday encounters that bring a place into focus.",
 	},
 	stats: null,
 	services: {

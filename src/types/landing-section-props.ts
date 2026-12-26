@@ -8,7 +8,7 @@ type ProcessSectionData = { kicker: string; title: string; steps: ProcessStep[] 
 type PricingSectionData = { kicker: string; title: string; text: string; plans: PricingPlan[]; quarterlyNote?: string; billingToggle?: boolean }
 type FaqSectionData = { kicker: string; title: string; text: string; items: FaqItem[] }
 type FooterSectionData = { columns: { title: string; links: StudioLink[] }[]; city: string; timeZone: string; note: string }
-type HeroContentData = { lead: string; words: string[]; tail: string; trusted: string; cue: string }
+type HeroContentData = { lead: string; words: string[]; tail: string; trusted: string; cue?: string }
 
 export type StudioLandingSectionsProps = {
   root: React.RefObject<HTMLDivElement | null>

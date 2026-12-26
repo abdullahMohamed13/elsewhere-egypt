@@ -4,13 +4,8 @@ import * as React from "react"
 import { SEASONS, type CanopyPalette } from "./studio-landing/canopy"
 import { animateQuoteReveal, setupStudioLandingMotion } from "@/src/lib/motion"
 import {
-  DEFAULT_CTA,
   DEFAULT_FOOTER,
-  DEFAULT_HERO,
-  DEFAULT_LINKS,
   DEFAULT_LOGOS,
-  DEFAULT_MANIFESTO,
-  DEFAULT_QUOTES,
   DEFAULT_STATS,
 } from "@/src/data/studio-landing"
 import { isEmail, readScheme } from "@/src/utils/studio-landing"
@@ -30,7 +25,6 @@ import { useLiquidNotification } from "./ui/liquid-glass-notification"
 import "../styles/studio-landing.css"
 import type {
   BrandLogo,
-  Testimonial,
   StudioLandingProps,
 } from "@/src/types/portfolio-types"
 
@@ -59,19 +53,19 @@ const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.use
 
 export default function StudioLanding({
   brand = "Elsewhere Egypt",
-  links = DEFAULT_LINKS,
+  links = [],
   status = null,
   hero,
   logos = DEFAULT_LOGOS as BrandLogo[],
-  manifesto = DEFAULT_MANIFESTO,
+  manifesto = null,
   stats = DEFAULT_STATS,
   services,
   work,
   process,
-  quotes = DEFAULT_QUOTES as Testimonial[],
+  quotes = [],
   pricing,
   faq,
-  cta = DEFAULT_CTA,
+  cta = null,
   footer = DEFAULT_FOOTER,
   email = "hello@elsewhereegypt.com",
   newsletter = false,
@@ -89,8 +83,8 @@ export default function StudioLanding({
   const notify = useLiquidNotification()
   const uid = "ovs" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const root = React.useRef(null as HTMLDivElement | null)
-  const H = { ...DEFAULT_HERO, ...hero }
-  const words = H.words && H.words.length ? H.words : DEFAULT_HERO.words
+  const H = { lead: "", words: [], tail: "", trusted: "", ...hero }
+  const words = H.words || []
   const svc = services ?? null
   const wk = work ?? null
   const pr = process ?? null

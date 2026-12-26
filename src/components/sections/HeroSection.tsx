@@ -74,10 +74,12 @@ export default function HeroSection(props: Props) {
                 </>
               ) : null}
             </div>
-            <a className="ovs-cue" href="#about" onClick={go("#about")}>
-              <span className="ovs-cue-line" />
-              {H.cue}
-            </a>
+            {H.cue ? (
+              <a className="ovs-cue" href="#about" onClick={go("#about")}>
+                <span className="ovs-cue-line" />
+                {H.cue}
+              </a>
+            ) : null}
           </div>
         </section>
     </>

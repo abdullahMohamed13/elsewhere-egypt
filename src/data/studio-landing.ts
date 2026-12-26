@@ -1,21 +1,3 @@
-import type { Testimonial } from "@/src/types/portfolio-types"
-
-export const DEFAULT_LINKS = [
-  { label: "Journeys", href: "#work" },
-  { label: "Ways to explore", href: "#services" },
-  { label: "How it works", href: "#process" },
-  { label: "Packages", href: "#pricing" },
-  { label: "FAQs", href: "#faq" },
-]
-
-export const DEFAULT_HERO = {
-  lead: "Egypt,",
-  words: ["closer", "unhurried", "curiously", "together"],
-  tail: "than you imagined.",
-  trusted: "Small groups · Local hosts · Thoughtful routes",
-  cue: "Find your way elsewhere",
-}
-
 export const DEFAULT_LOGOS = [
   { name: "Culture", mark: "watch", type: "heavy" },
   { name: "Nature", mark: "slash", type: "heavy" },
@@ -24,25 +6,12 @@ export const DEFAULT_LOGOS = [
   { name: "Local knowledge", mark: "venn", type: "sans" },
 ]
 
-export const DEFAULT_MANIFESTO = {
-  kicker: "A different way to see Egypt",
-  text: "Egypt is more than its familiar landmarks. We make room for the stories, [chart] tables, landscapes and everyday encounters that bring a place into focus.",
-}
-
 export const DEFAULT_STATS = [
   { value: 12, label: "regions explored across Egypt" },
   { value: 8, suffix: " max", label: "travelers in a group" },
   { value: 4, label: "ways to meet a place" },
   { value: 1, label: "thoughtful route at a time" },
 ]
-
-export const DEFAULT_QUOTES: Testimonial[] = []
-
-export const DEFAULT_CTA = {
-  title: "Your Egypt story starts somewhere.",
-  text: "Tell us what you’re curious about, and we’ll share the journeys taking shape.",
-  button: "Plan your journey",
-}
 
 export const DEFAULT_FOOTER = {
   columns: [

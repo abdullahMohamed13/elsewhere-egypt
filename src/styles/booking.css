@@ -34,7 +34,9 @@
 }
 
 @utility booking-form-heading {
-  @apply flex items-start justify-between gap-5 border-b border-[rgb(16_21_13_/_12%)] pb-5;
+  @apply flex items-start justify-between;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
 }
 
 @utility booking-eyebrow {
@@ -70,15 +72,35 @@
 }
 
 @utility booking-close {
-  @apply grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[rgb(16_21_13_/_14%)] bg-transparent text-[25px] leading-none text-[#273021] [font:inherit] transition-[background-color,transform] duration-200;
+  @apply grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[rgb(16_21_13_/_14%)] bg-transparent text-[25px] leading-none text-[#273021] [font:inherit] transition-colors duration-200;
 
   &:hover {
-    @apply rotate-90 bg-[#e8ecdf];
+    @apply bg-[#e8ecdf];
+  }
+
+  span {
+    @apply inline-block transition-transform duration-300;
+  }
+
+  &:hover span {
+    @apply rotate-180;
   }
 }
 
 @utility booking-step-content {
   @apply mx-auto mt-[22px] max-w-[420px] [perspective:900px] [transform-origin:50%_0];
+}
+
+@utility booking-step-journeys {
+  @apply max-w-[600px];
+}
+
+@utility booking-journeys {
+  @apply grid grid-cols-2 gap-3;
+
+  @media (max-width: 460px) {
+    @apply gap-2;
+  }
 }
 
 @utility booking-date-field {
@@ -90,7 +112,7 @@
 }
 
 @utility booking-date-summary {
-  @apply mb-5 grid grid-cols-[1fr_auto] gap-x-3 gap-y-[3px] rounded-[10px] bg-[#e8ecdf] p-3;
+  @apply mb-2 grid grid-cols-[1fr_auto] gap-x-3 gap-y-[3px] rounded-[10px] bg-[#e8ecdf] p-3;
 
   span {
     @apply text-[11px] text-[#606a57];
@@ -243,8 +265,124 @@
   .booking-dialog,
   .booking-progress-dot,
   .booking-close,
+  .booking-close span,
   .booking-calendar .rdp-day_button,
   .booking-submit {
     @apply duration-[1ms];
   }
+}
+
+.booking-step-content {
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+
+.booking-step-content.booking-step-journeys {
+  width: min(100%, 600px);
+}
+
+.booking-step-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.booking-journeys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.booking-journey {
+  position: relative;
+  display: block;
+  height: 168px;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0;
+  border: 1px solid rgb(16 21 13 / 12%);
+  border-radius: 16px;
+  background: #e8ecdf;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 200ms, border-color 200ms, box-shadow 200ms;
+}
+
+.booking-journey:hover {
+  transform: translateY(-2px);
+  border-color: #879b70;
+  box-shadow: 0 8px 20px rgb(16 21 13 / 8%);
+}
+
+.booking-journey:focus-visible {
+  outline: 2px solid #637b49;
+  outline-offset: 2px;
+}
+
+.booking-journey-selected {
+  border: 2px solid #526c3b;
+  border-radius: 16px;
+  box-shadow: 0 0 0 2px rgb(82 108 59 / 30%);
+}
+
+.booking-journey-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #e8ecdf;
+}
+
+.booking-journey-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.booking-journey-copy {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  gap: 4px;
+  padding: 40px 36px 12px 12px;
+  background: linear-gradient(to top, rgb(0 0 0 / 75%), rgb(0 0 0 / 45%) 55%, transparent);
+}
+
+.booking-journey-copy b {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.booking-journey-copy small {
+  color: rgb(255 255 255 / 85%);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.booking-journey-check {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 999px;
+  background: #526c3b;
+  color: white;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 24%);
+}
+
+@media (max-width: 460px) {
+  .booking-journeys { gap: 8px; }
+  .booking-journey { height: 148px; }
+  .booking-journey-copy { padding-left: 9px; }
 }

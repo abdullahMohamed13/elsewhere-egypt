@@ -8,6 +8,24 @@ import type { StudioLandingSectionsProps } from "@/src/types/landing-section-pro
 
 type Props = Pick<StudioLandingSectionsProps, "work" | "caseIndex" | "uid" | "go" | "book">
 
+function ProjectImage({ src }: { src: NonNullable<NonNullable<StudioLandingSectionsProps["work"]>["items"][number]["image"]> }) {
+  const [loaded, setLoaded] = React.useState(false)
+
+  return (
+    <>
+      {!loaded ? <span className="ovs-card-image-skeleton" aria-hidden="true" /> : null}
+      <Image
+        className={`ovs-card-image${loaded ? " is-loaded" : ""}`}
+        src={src}
+        alt=""
+        fill
+        sizes="(max-width: 760px) 100vw, 760px"
+        onLoad={() => setLoaded(true)}
+      />
+    </>
+  )
+}
+
 export default function WorkSection(props: Props) {
   const { work: wk, caseIndex: caseIdx, uid, go, book } = props
   return (
@@ -36,7 +54,7 @@ export default function WorkSection(props: Props) {
                   <article key={c.client + i} className="ovs-card" data-card style={{ "--t1": (c.tint || ["#dfe8d6", "#9fbf7a"])[0], "--t2": (c.tint || ["#dfe8d6", "#9fbf7a"])[1] } as React.CSSProperties}>
                     <a href={c.href || "#contact"} onClick={c.href ? undefined : go("#contact")} className="ovs-card-link" aria-label={c.client + ": " + c.title}>
                       <div className="ovs-card-art">
-                        {c.image ? <Image className="ovs-card-image" src={c.image} alt="" fill sizes="(max-width: 760px) 100vw, 760px" /> : null}
+                        {c.image ? <ProjectImage src={c.image} /> : null}
                       </div>
                       <div className="ovs-card-meta">
                         <p className="ovs-card-client">

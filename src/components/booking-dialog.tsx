@@ -2,27 +2,31 @@
 
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react"
 import { gsap } from "gsap"
+import Image from "next/image"
+import { Check } from "lucide-react"
 import { Calendar } from "./ui/calendar"
 import ProgressIndicator from "./ui/progress-indicator"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog"
 import { useLiquidNotification } from "./ui/liquid-glass-notification"
+import { projects } from "@/src/data/projects"
 
 type BookingDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-const stepTitles = ["Choose a date", "Your name", "Your email"] as const
+const stepTitles = ["Choose your journey", "Choose a date", "Your details"] as const
 const stepDescriptions = [
+  "Which experience would you like to take?",
   "Choose a date for a conversation about your trip.",
-  "Tell us what to call you.",
-  "Where should we send your journey details?",
+  "Tell us who you are and where to reach you.",
 ] as const
 
 export default function BookingDialog({ open, onOpenChange }: BookingDialogProps) {
   const notify = useLiquidNotification()
   const formRef = useRef<HTMLFormElement>(null)
   const [step, setStep] = useState<1 | 2 | 3>(1)
+  const [journey, setJourney] = useState("")
   const [date, setDate] = useState<Date>()
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
@@ -45,18 +49,17 @@ export default function BookingDialog({ open, onOpenChange }: BookingDialogProps
           "-=0.2",
         )
 
-      if (step === 1) {
+      if (step === 2) {
         timeline.fromTo(
           ".booking-calendar-wrap .rdp-day_button",
           { autoAlpha: 0, scale: 0.68, y: 8, rotation: -8 },
           { autoAlpha: 1, scale: 1, y: 0, rotation: 0, duration: 0.34, stagger: { each: 0.009, from: "center" }, ease: "back.out(1.7)" },
           "-=0.14",
         )
-      } else {
+      } else if (step === 3) {
         timeline
           .fromTo(".booking-date-summary", { autoAlpha: 0, x: -12 }, { autoAlpha: 1, x: 0, duration: 0.34 }, "-=0.1")
           .fromTo(".booking-fields label", { autoAlpha: 0, x: 18 }, { autoAlpha: 1, x: 0, duration: 0.38, stagger: 0.1, ease: "back.out(1.25)" }, "-=0.08")
-          .fromTo(".booking-step-actions", { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.36 }, "-=0.1")
       }
     }, form)
 
@@ -83,14 +86,14 @@ export default function BookingDialog({ open, onOpenChange }: BookingDialogProps
   }
 
   function continueStep() {
-    if (step === 1 && date) setStep(2)
-    if (step === 2 && name.trim()) setStep(3)
+    if (step === 1 && journey) setStep(2)
+    if (step === 2 && date) setStep(3)
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!date || !name.trim() || !email.trim()) {
-      notify({ title: "A few details first", message: "Add your name and email, and choose a date to talk through your journey." })
+    if (!journey || !date || !name.trim() || !email.trim()) {
+      notify({ title: "A few details first", message: "Choose a journey and date, then add your name and email." })
       return
     }
 
@@ -98,12 +101,13 @@ export default function BookingDialog({ open, onOpenChange }: BookingDialogProps
       dateStyle: "full",
       timeZone: "Africa/Cairo",
     }).format(date)
-    notify({ title: "Journey enquiry received", message: `Thanks, ${name.trim()}. Your preferred date is ${formattedDate}. We’ll follow up at ${email.trim()}.` })
+    const selectedJourney = projects.find((project) => project.client === journey)?.client ?? journey
+    notify({ title: "Journey enquiry received", message: `Thanks, ${name.trim()}. We’ll follow up about ${selectedJourney} for ${formattedDate} at ${email.trim()}.` })
     handleOpenChange(false)
   }
 
   const formattedDate = date ? new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(date) : ""
-  const canContinue = step === 1 ? Boolean(date) : step === 2 ? Boolean(name.trim()) : true
+  const canContinue = step === 1 ? Boolean(journey) : step === 2 ? Boolean(date) : Boolean(name.trim() && email.trim())
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -119,40 +123,64 @@ export default function BookingDialog({ open, onOpenChange }: BookingDialogProps
             </DialogClose>
           </div>
 
-          <div className="booking-step-content booking-step-panel" key={step}>
-            {step === 1 ? (
-              <div className="booking-date-field">
-                <span className="booking-label">Preferred date</span>
-                <div className="booking-calendar-wrap">
-                  <Calendar selected={date} onSelect={setDate} />
+          <div className={`booking-step-content${step === 1 ? " booking-step-journeys" : ""}`}>
+            <div className="booking-step-panel" key={step}>
+              {step === 1 ? (
+                <div className="booking-journeys" role="group" aria-label="Choose a journey">
+                  {projects.map((project) => (
+                    <button
+                      key={project.client}
+                      type="button"
+                      className={`booking-journey${journey === project.client ? " booking-journey-selected" : ""}`}
+                      aria-pressed={journey === project.client}
+                      onClick={() => setJourney(project.client)}
+                    >
+                      <span className="booking-journey-image">
+                        {project.image ? <Image src={project.image} alt="" fill sizes="(max-width: 620px) 45vw, 280px" /> : null}
+                      </span>
+                      <span className="booking-journey-copy">
+                        <b>{project.client}</b>
+                        <small>{project.kind}</small>
+                      </span>
+                      {journey === project.client ? <span className="booking-journey-check" aria-hidden="true"><Check size={15} strokeWidth={2.5} /></span> : null}
+                    </button>
+                  ))}
                 </div>
-                <p className="booking-selected-date" aria-live="polite">
-                  {formattedDate || "Select a date"}
-                </p>
-              </div>
-            ) : (
-              <div className="booking-contact-fields">
-                <div className="booking-date-summary">
-                  <span>Preferred date</span>
-                  <b>{formattedDate}</b>
-                  <button type="button" onClick={() => setStep(1)}>Change</button>
+              ) : step === 2 ? (
+                <div className="booking-date-field">
+                  <span className="booking-label">Preferred date</span>
+                  <div className="booking-calendar-wrap">
+                    <Calendar selected={date} onSelect={setDate} />
+                  </div>
+                  <p className="booking-selected-date" aria-live="polite">
+                    {formattedDate || "Select a date"}
+                  </p>
                 </div>
-                <div className="booking-fields">
-                  {step === 2 ? (
+              ) : (
+                <div className="booking-contact-fields">
+                  <div className="booking-date-summary">
+                    <span>Journey</span>
+                    <b>{journey}</b>
+                    <button type="button" onClick={() => setStep(1)}>Change</button>
+                  </div>
+                  <div className="booking-date-summary">
+                    <span>Preferred date</span>
+                    <b>{formattedDate}</b>
+                    <button type="button" onClick={() => setStep(2)}>Change</button>
+                  </div>
+                  <div className="booking-fields">
                     <label>
                       <span>Name</span>
                       <input autoComplete="name" name="name" required value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" />
                     </label>
-                  ) : (
                     <label>
                       <span>Email</span>
                       <input autoComplete="email" name="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
                     </label>
-                  )}
+                  </div>
                 </div>
-              </div>
-            )}
-
+              )}
+            </div>
             <ProgressIndicator
               step={step}
               canContinue={canContinue}

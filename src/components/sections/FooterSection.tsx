@@ -94,7 +94,7 @@ export default function FooterSection(props: Props) {
           </div>
           <div className="ovs-wrap ovs-foot-bottom">
             <span>
-              © {new Date().getFullYear()} {shortBrand}
+              © {new Date().getFullYear()} {brand}
             </span>
             <span>{ft.note}</span>
             <button type="button" className="ovs-top" onClick={() => root.current?.scrollIntoView({ behavior: still ? "auto" : "smooth" })}>

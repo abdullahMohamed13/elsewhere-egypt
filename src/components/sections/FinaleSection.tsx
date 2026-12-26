@@ -1,0 +1,44 @@
+"use client"
+
+import { Arrow } from "@/src/assets/icons"
+import { Canopy, PhotoCanopy } from "@/src/components/studio-landing/canopy"
+import { Magnet } from "@/src/components/studio-landing/visuals"
+import { DEFAULT_CTA } from "@/src/data/studio-landing"
+import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+
+type Props = Pick<StudioLandingSectionsProps, "cta" | "usePhoto" | "photo" | "season" | "scheme" | "seed" | "palette" | "uid" | "email" | "copied" | "hasBookingHandler" | "book" | "copyEmail">
+
+export default function FinaleSection(props: Props) {
+  const { cta, usePhoto, photo, season, scheme, seed, palette: pal, uid, email, copied, hasBookingHandler, book, copyEmail } = props
+  return (
+    <>
+{cta ? (
+          <section className="ovs-fin" data-fin data-sec="contact" aria-labelledby={uid + "cta"}>
+            <div className="ovs-fin-stage">
+              <div className="ovs-window">
+                {usePhoto ? <PhotoCanopy src={photo as string} season={season} scheme={scheme} turn /> : <Canopy seed={seed + 31} scheme={scheme} palette={pal} lazy />}
+                <div className="ovs-fin-copy">
+                  <h2 id={uid + "cta"} className="ovs-fin-h">
+                    {cta.title || DEFAULT_CTA.title}
+                  </h2>
+                  <p>{cta.text || DEFAULT_CTA.text}</p>
+                  <div className="ovs-fin-actions">
+                    <Magnet className="ovs-btn ovs-btn-dark ovs-btn-xl" href={"mailto:" + email} onClick={hasBookingHandler ? book("finale") : undefined}>
+                      <span>{cta.button || DEFAULT_CTA.button}</span>
+                      <Arrow />
+                    </Magnet>
+                    <button type="button" className="ovs-btn ovs-btn-glass ovs-btn-xl" onClick={copyEmail}>
+                      <span aria-live="polite">{copied ? "Copied" : email}</span>
+                      <svg className="ovs-svg ovs-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                        {copied ? <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /> : <path d="M5.5 5.5V3.5h7v7h-2M3.5 5.5h7v7h-7z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />}
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : null}
+    </>
+  )
+}

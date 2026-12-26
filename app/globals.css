@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../src/styles/booking.css";
+@import "../src/styles/liquid-notification.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  @keyframes checker-drift {
+  from {
+    background-position: 0 0;
+    }
+  to {
+    background-position: 144px 144px;
+    }
+  }
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f4f6f0;
+  --foreground: #10150d;
+  --card: #fff;
+  --card-foreground: #10150d;
+  --popover: #fff;
+  --popover-foreground: #10150d;
+  --primary: #718c4c;
+  --primary-foreground: #fff;
+  --secondary: #e8ecdf;
+  --secondary-foreground: #273021;
+  --muted: #e8ecdf;
+  --muted-foreground: #626a5d;
+  --accent: #e8ecdf;
+  --accent-foreground: #273021;
+  --destructive: #b42318;
+  --destructive-foreground: #fff;
+  --border: rgb(16 21 13 / 12%);
+  --input: rgb(16 21 13 / 18%);
+  --ring: #718c4c;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #f4f6f0;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #b8d17c;
+  color: #10150d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

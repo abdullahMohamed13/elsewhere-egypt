@@ -1,6 +1,6 @@
 # Elsewhere Egypt
 
-A curated travel and experiences brand for small-group journeys across Egypt. The site presents journeys, ways to explore, the planning process, packages, and travel FAQs. Its enquiry form collects a preferred date and contact details.
+Elsewhere Egypt is a travel website for small-group journeys shaped by local hosts, culture, food, and nature. Visitors can explore journeys and packages, learn how trip planning works, and send an enquiry with a preferred date.
 
 ## Tech stack
 

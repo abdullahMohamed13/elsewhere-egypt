@@ -1,14 +1,14 @@
 import * as React from "react"
-import type { OvsPalette } from "@/src/components/studio-landing/canopy"
-import type { OvsCase, OvsFaq, OvsLink, OvsLogo, OvsPlan, OvsQuote, OvsService, OvsStat, OvsStep } from "@/src/types/studio"
+import type { CanopyPalette } from "@/src/components/studio-landing/canopy"
+import type { CaseStudy, FaqItem, StudioLink, BrandLogo, PricingPlan, Testimonial, StudioService, StudioStat, ProcessStep } from "@/src/types/portfolio-types"
 
-type ServiceSection = { kicker: string; title: string; text: string; items: OvsService[] }
-type WorkSection = { kicker: string; title: string; next: string; items: OvsCase[] }
-type ProcessSection = { kicker: string; title: string; steps: OvsStep[] }
-type PricingSection = { kicker: string; title: string; text: string; plans: OvsPlan[]; quarterlyNote?: string; billingToggle?: boolean }
-type FaqSection = { kicker: string; title: string; text: string; items: OvsFaq[] }
-type FooterSection = { columns: { title: string; links: OvsLink[] }[]; city: string; timeZone: string; note: string }
-type HeroContent = { lead: string; words: string[]; tail: string; trusted: string; cue: string }
+type ServiceSectionData = { kicker: string; title: string; text: string; items: StudioService[] }
+type WorkSectionData = { kicker: string; title: string; next: string; items: CaseStudy[] }
+type ProcessSectionData = { kicker: string; title: string; steps: ProcessStep[] }
+type PricingSectionData = { kicker: string; title: string; text: string; plans: PricingPlan[]; quarterlyNote?: string; billingToggle?: boolean }
+type FaqSectionData = { kicker: string; title: string; text: string; items: FaqItem[] }
+type FooterSectionData = { columns: { title: string; links: StudioLink[] }[]; city: string; timeZone: string; note: string }
+type HeroContentData = { lead: string; words: string[]; tail: string; trusted: string; cue: string }
 
 export type StudioLandingSectionsProps = {
   root: React.RefObject<HTMLDivElement | null>
@@ -19,10 +19,10 @@ export type StudioLandingSectionsProps = {
   season: "summer" | "autumn" | "blossom"
   usePhoto: boolean
   brand: string
-  links: OvsLink[]
+  links: StudioLink[]
   status: string | null
-  hero: HeroContent
-  logos: OvsLogo[]
+  hero: HeroContentData
+  logos: BrandLogo[]
   themeToggle: boolean
   setOverride: React.Dispatch<React.SetStateAction<null | "light" | "dark">>
   menuBtn: React.RefObject<HTMLButtonElement | null>
@@ -37,30 +37,30 @@ export type StudioLandingSectionsProps = {
   seed: number
   onHeroReady: () => void
   setPhotoFail: React.Dispatch<React.SetStateAction<boolean>>
-  palette: OvsPalette
+  palette: CanopyPalette
   active: string
   manifesto: { kicker?: string; text?: string } | null
-  stats: OvsStat[] | null
-  services: ServiceSection | null
-  serviceItems: OvsService[]
+  stats: StudioStat[] | null
+  services: ServiceSectionData | null
+  serviceItems: StudioService[]
   serviceHover: number
   setServiceHover: React.Dispatch<React.SetStateAction<number>>
   serviceOpen: number
   setServiceOpen: React.Dispatch<React.SetStateAction<number>>
-  work: WorkSection | null
+  work: WorkSectionData | null
   caseIndex: number
-  process: ProcessSection | null
-  currentQuote: OvsQuote | undefined
-  quotes: OvsQuote[]
+  process: ProcessSectionData | null
+  currentQuote: Testimonial | undefined
+  quotes: Testimonial[]
   quoteIndex: number
   setQuoteIndex: React.Dispatch<React.SetStateAction<number>>
   quotePaused: boolean
   setQuotePaused: React.Dispatch<React.SetStateAction<boolean>>
-  pricing: PricingSection | null
+  pricing: PricingSectionData | null
   quarterly: boolean
   setQuarterly: React.Dispatch<React.SetStateAction<boolean>>
   currency: string
-  faq: FaqSection | null
+  faq: FaqSectionData | null
   faqOpen: number
   setFaqOpen: React.Dispatch<React.SetStateAction<number>>
   cta: { title?: string; text?: string; button?: string } | null
@@ -74,6 +74,6 @@ export type StudioLandingSectionsProps = {
   setMail: React.Dispatch<React.SetStateAction<string>>
   mailState: "idle" | "sending" | "done" | "error" | "invalid"
   setMailState: React.Dispatch<React.SetStateAction<"idle" | "sending" | "done" | "error" | "invalid">>
-  footer: FooterSection | null
+  footer: FooterSectionData | null
 }
 

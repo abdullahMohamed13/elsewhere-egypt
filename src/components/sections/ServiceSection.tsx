@@ -1,7 +1,7 @@
 "use client"
 
 import { Kicker, ServiceArt, Split } from "@/src/components/studio-landing/visuals"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "services" | "serviceItems" | "serviceHover" | "setServiceHover" | "serviceOpen" | "setServiceOpen" | "uid">
 

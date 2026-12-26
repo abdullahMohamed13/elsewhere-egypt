@@ -1,36 +1,36 @@
-export type OvsLink = { label: string; href?: string }
+export type StudioLink = { label: string; href?: string }
 
-export type OvsMark = "watch" | "slash" | "scribe" | "knot" | "venn" | "leaf"
+export type BrandMark = "watch" | "slash" | "scribe" | "knot" | "venn" | "leaf"
 
-export type OvsLogo = { name: string; mark?: OvsMark; type?: "sans" | "serif" | "heavy" }
+export type BrandLogo = { name: string; mark?: BrandMark; type?: "sans" | "serif" | "heavy" }
 
-export type OvsStat = { value: number; prefix?: string; suffix?: string; decimals?: number; label: string }
+export type StudioStat = { value: number; prefix?: string; suffix?: string; decimals?: number; label: string }
 
-export type OvsServiceArt = "brand" | "product" | "site" | "code" | "system"
+export type ServiceArtwork = "brand" | "product" | "site" | "code" | "system"
 
-export type OvsService = { title: string; text: string; tags: string[]; time: string; art?: OvsServiceArt }
+export type StudioService = { title: string; text: string; tags: string[]; time: string; art?: ServiceArtwork }
 
-export type OvsMock = "dashboard" | "chat" | "doc" | "mobile"
+export type ProjectMockup = "dashboard" | "chat" | "doc" | "mobile"
 
-export type OvsCase = {
+export type CaseStudy = {
   client: string
-  mark?: OvsMark
+  mark?: BrandMark
   kind: string
   title: string
   metric: string
   metricLabel: string
   year: string
-  mock?: OvsMock
+  mock?: ProjectMockup
   /** Two colours for the card's backdrop. */
   tint?: [string, string]
   href?: string
 }
 
-export type OvsStep = { name: string; when: string; title: string; text: string }
+export type ProcessStep = { name: string; when: string; title: string; text: string }
 
-export type OvsQuote = { quote: string; name: string; role: string; mark?: OvsMark }
+export type Testimonial = { quote: string; name: string; role: string; mark?: BrandMark }
 
-export type OvsPlan = {
+export type PricingPlan = {
   name: string
   /** Monthly price, or the fixed price when `unit` is not "/mo". `null` prints "Custom". */
   price: number | null
@@ -44,14 +44,14 @@ export type OvsPlan = {
   badge?: string
 }
 
-export type OvsFaq = { q: string; a: string }
+export type FaqItem = { q: string; a: string }
 
-export type OvsSeason = "summer" | "autumn" | "blossom"
+export type CanopySeason = "summer" | "autumn" | "blossom"
 
 export interface StudioLandingProps {
   brand?: string
   /** In-page links. "#work", "#services", "#process", "#pricing", "#faq" and "#contact" scroll within the page. */
-  links?: OvsLink[]
+  links?: StudioLink[]
   /** The small pill above the headline. `null` hides it. */
   status?: string | null
   hero?: {
@@ -65,23 +65,23 @@ export interface StudioLandingProps {
     cue?: string
   }
   /** Partner logos shown beneath the hero headline. Pass your own list to replace the defaults. */
-  logos?: OvsLogo[]
+  logos?: BrandLogo[]
   manifesto?: { kicker?: string; text?: string } | null
-  stats?: OvsStat[] | null
-  services?: { kicker?: string; title?: string; text?: string; items?: OvsService[] } | null
-  work?: { kicker?: string; title?: string; items?: OvsCase[]; next?: string } | null
-  process?: { kicker?: string; title?: string; steps?: OvsStep[] } | null
-  quotes?: OvsQuote[] | null
-  pricing?: { kicker?: string; title?: string; text?: string; plans?: OvsPlan[]; quarterlyNote?: string; billingToggle?: boolean } | null
-  faq?: { kicker?: string; title?: string; text?: string; items?: OvsFaq[] } | null
+  stats?: StudioStat[] | null
+  services?: { kicker?: string; title?: string; text?: string; items?: StudioService[] } | null
+  work?: { kicker?: string; title?: string; items?: CaseStudy[]; next?: string } | null
+  process?: { kicker?: string; title?: string; steps?: ProcessStep[] } | null
+  quotes?: Testimonial[] | null
+  pricing?: { kicker?: string; title?: string; text?: string; plans?: PricingPlan[]; quarterlyNote?: string; billingToggle?: boolean } | null
+  faq?: { kicker?: string; title?: string; text?: string; items?: FaqItem[] } | null
   cta?: { title?: string; text?: string; button?: string } | null
-  footer?: { columns?: { title: string; links: OvsLink[] }[]; city?: string; timeZone?: string; note?: string } | null
+  footer?: { columns?: { title: string; links: StudioLink[] }[]; city?: string; timeZone?: string; note?: string } | null
   /** Hide the signup form when the site has no mailing-list service. */
   newsletter?: boolean
   email?: string
   currency?: string
   /** Which canopy grows over the page: green summer leaves, autumn amber, or spring blossom. */
-  season?: OvsSeason
+  season?: CanopySeason
   /**
    * The canopy photo (any URL or data URI), shot looking straight up with sky in
    * the middle. It is graded for the season and for dusk in canvas. Defaults to

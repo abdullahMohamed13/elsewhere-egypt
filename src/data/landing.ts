@@ -1,4 +1,4 @@
-import type { StudioLandingProps } from "@/src/types/studio";
+import type { StudioLandingProps } from "@/src/types/portfolio-types";
 import { faq } from "./faq";
 import { plans } from "./pricing";
 import { processSteps } from "./process";

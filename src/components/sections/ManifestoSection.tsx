@@ -4,7 +4,7 @@ import * as React from "react"
 import { BrandMark, Kicker } from "@/src/components/studio-landing/visuals"
 import { DEFAULT_MANIFESTO } from "@/src/data/studio-landing"
 import { formatNumber, manifestoParts } from "@/src/utils/studio-landing"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "manifesto" | "stats" | "uid">
 

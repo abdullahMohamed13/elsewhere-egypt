@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "footer" | "brand" | "newsletter" | "subscribe" | "uid" | "mail" | "setMail" | "mailState" | "setMailState" | "email" | "root" | "still" | "go">
 

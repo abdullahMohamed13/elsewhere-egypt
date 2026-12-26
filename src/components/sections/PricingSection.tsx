@@ -5,7 +5,7 @@ import { Arrow } from "@/src/assets/icons"
 import { Kicker, Magnet, Split } from "@/src/components/studio-landing/visuals"
 import { animatePriceValue, resetPlanCard, tiltPlanCard } from "@/src/lib/motion"
 import { formatNumber, planPrice } from "@/src/utils/studio-landing"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "pricing" | "quarterly" | "setQuarterly" | "uid" | "still" | "currency" | "book">
 

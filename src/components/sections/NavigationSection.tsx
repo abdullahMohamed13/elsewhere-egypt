@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Arrow } from "@/src/assets/icons"
 import { BrandMark, Magnet } from "@/src/components/studio-landing/visuals"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "root" | "still" | "brand" | "links" | "go" | "active" | "themeToggle" | "setOverride" | "scheme" | "book" | "menuBtn" | "menu" | "setMenu" | "sheet" | "uid">
 

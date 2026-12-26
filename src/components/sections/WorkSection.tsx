@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Arrow } from "@/src/assets/icons"
 import { BrandMark, CaseMock, Kicker, Mark, Split } from "@/src/components/studio-landing/visuals"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "work" | "caseIndex" | "uid" | "go" | "book">
 

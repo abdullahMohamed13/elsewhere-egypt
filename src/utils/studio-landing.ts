@@ -1,4 +1,4 @@
-import type { OvsPlan } from "@/src/types/studio"
+import type { PricingPlan } from "@/src/types/portfolio-types"
 
 export function formatNumber(value: number, decimals = 0) {
   const formatted = value.toFixed(decimals)
@@ -6,7 +6,7 @@ export function formatNumber(value: number, decimals = 0) {
   return integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (fraction ? "." + fraction : "")
 }
 
-export function planPrice(plan: OvsPlan, quarterly: boolean) {
+export function planPrice(plan: PricingPlan, quarterly: boolean) {
   if (plan.price === null) return null
   return quarterly && plan.quarterly ? plan.quarterly : plan.price
 }

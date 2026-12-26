@@ -1,6 +1,6 @@
-import type { OvsFaq } from "@/src/types/studio"
+import type { FaqItem } from "@/src/types/portfolio-types"
 
-export const faq: OvsFaq[] = [
+export const faq: FaqItem[] = [
   { q: "Who do you work with?", a: "Independent businesses and teams with a strong point of view, especially in hospitality, culture, wellness, and the places people gather." },
   { q: "How much does a website cost?", a: "Every project has a different shape. After a short conversation, you get a clear scope, timeline, and fixed project price before work starts." },
   { q: "How long does a project take?", a: "Most focused website projects take several weeks. The schedule depends on the number of pages, content readiness, and the amount of brand work involved." },

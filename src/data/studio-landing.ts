@@ -1,4 +1,4 @@
-import type { OvsQuote } from "@/src/types/studio"
+import type { Testimonial } from "@/src/types/portfolio-types"
 
 export const DEFAULT_LINKS = [
   { label: "Work", href: "#work" },
@@ -58,7 +58,7 @@ export const DEFAULT_STEPS = [
   { name: "Canopy", when: "Week 8 onward", title: "Launch & grow", text: "Launch, measure, iterate. Keep us as your embedded team, or take over a codebase and a system your next hires will love." },
 ]
 
-export const DEFAULT_QUOTES: OvsQuote[] = []
+export const DEFAULT_QUOTES: Testimonial[] = []
 
 export const DEFAULT_PLANS = [
   { name: "Launch Sprint", price: 14000, unit: "fixed", text: "A three-week sprint for a new product, a rebrand or a launch site.", features: ["Brand or product sprint", "Two senior designers", "Clickable prototype", "Figma handover and walkthrough"], cta: "Start a sprint" },

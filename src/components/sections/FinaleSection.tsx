@@ -4,7 +4,7 @@ import { Arrow } from "@/src/assets/icons"
 import { Canopy, PhotoCanopy } from "@/src/components/studio-landing/canopy"
 import { Magnet } from "@/src/components/studio-landing/visuals"
 import { DEFAULT_CTA } from "@/src/data/studio-landing"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "cta" | "usePhoto" | "photo" | "season" | "scheme" | "seed" | "palette" | "uid" | "email" | "copied" | "hasBookingHandler" | "book" | "copyEmail">
 

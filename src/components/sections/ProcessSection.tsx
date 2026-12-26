@@ -1,7 +1,7 @@
 "use client"
 
 import { GrowingTree, Kicker, Split } from "@/src/components/studio-landing/visuals"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "process" | "seed" | "uid">
 

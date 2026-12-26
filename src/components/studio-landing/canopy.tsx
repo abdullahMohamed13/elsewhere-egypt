@@ -1,14 +1,14 @@
 "use client"
 
 import * as React from "react"
-import type { OvsSeason } from "@/src/types/studio"
+import type { CanopySeason } from "@/src/types/portfolio-types"
 import { LAYERS, SEASONS, SKIES } from "@/src/data/studio-landing"
 
 export { SEASONS }
 
 type Rgb = number[]
 
-export type OvsPalette = { shadow: Rgb; mid: Rgb; lit: Rgb; glow: Rgb; twig: Rgb; accent: string; soft: string; shape: number }
+export type CanopyPalette = { shadow: Rgb; mid: Rgb; lit: Rgb; glow: Rgb; twig: Rgb; accent: string; soft: string; shape: number }
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
@@ -78,8 +78,8 @@ function reachAt(theta: number, layer: number, seed: number) {
   return base * (1 + 0.13 * Math.sin(3 * theta + p1 + layer * 0.55) + 0.08 * Math.sin(5 * theta + p2 - layer * 0.9) + 0.05 * Math.sin(8 * theta + p3 + layer * 1.7))
 }
 
-export type OvsLeaf = { x: number; y: number; s: number; a: number; l: number }
-export type OvsTwig = { p: number[]; w: number }
+export type CanopyLeaf = { x: number; y: number; s: number; a: number; l: number }
+export type CanopyTwig = { p: number[]; w: number }
 
 /** Every branch and leaf of one layer, for a box of w by h. Deterministic for a seed. */
 function canopyPlan(w: number, h: number, layer: number, seed: number) {
@@ -92,7 +92,7 @@ function canopyPlan(w: number, h: number, layer: number, seed: number) {
   const cx = w / 2
   const cy = h / 2
   const area = clamp((w * h) / (1612 * 1008), 0.62, 1.35)
-  const twigs = [] as OvsTwig[]
+  const twigs = [] as CanopyTwig[]
   const clusters = [] as { x: number; y: number; r: number; n: number; d: number }[]
   // budgets: a phone gets a lighter forest than a wide screen
   const branchCap = Math.round(spec.masses * area * 0.9)
@@ -157,14 +157,14 @@ function canopyPlan(w: number, h: number, layer: number, seed: number) {
 
   // outer clusters first, so the sunlit edge of the hole sits on top
   clusters.sort((p, q) => q.d - p.d)
-  const leaves = [] as OvsLeaf[]
+  const leaves = [] as CanopyLeaf[]
   for (const c of clusters) {
     const r = reachAt(thetaOf(c.x, c.y), layer, seed)
     const depthIn = clamp((c.d - r) / spec.band, 0, 1)
     const tx = cx - c.x
     const ty = cy - c.y
     const tl = Math.hypot(tx, ty) || 1
-    const group = [] as OvsLeaf[]
+    const group = [] as CanopyLeaf[]
     for (let k = 0; k < c.n; k++) {
       const ox = gauss() * c.r * 0.55
       const oy = gauss() * c.r * 0.55
@@ -180,7 +180,7 @@ function canopyPlan(w: number, h: number, layer: number, seed: number) {
 }
 
 /** Shadow to mid to sunlit to glowing, then hazed toward the sky for depth. */
-function leafColor(p: OvsPalette, l: number, haze: Rgb, hazeAmt: number, dim: number) {
+function leafColor(p: CanopyPalette, l: number, haze: Rgb, hazeAmt: number, dim: number) {
   let c: Rgb
   if (l < 0.45) c = mix(p.shadow, p.mid, l / 0.45)
   else if (l < 0.86) c = mix(p.mid, p.lit, (l - 0.45) / 0.41)
@@ -302,7 +302,7 @@ function drawSky(cv: HTMLCanvasElement, w: number, h: number, scheme: "light" | 
   ctx.putImageData(img, 0, 0)
 }
 
-function drawLayer(cv: HTMLCanvasElement, w: number, h: number, layer: number, seed: number, pal: OvsPalette, scheme: "light" | "dark") {
+function drawLayer(cv: HTMLCanvasElement, w: number, h: number, layer: number, seed: number, pal: CanopyPalette, scheme: "light" | "dark") {
   const spec = LAYERS[layer]
   const S = SKIES[scheme]
   const dpr = Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1, 1.6) * spec.res
@@ -377,7 +377,7 @@ function drawLayer(cv: HTMLCanvasElement, w: number, h: number, layer: number, s
 type CanopyProps = {
   seed: number
   scheme: "light" | "dark"
-  palette: OvsPalette
+  palette: CanopyPalette
   lazy?: boolean
   onReady?: () => void
   className?: string
@@ -482,7 +482,7 @@ export function Canopy({ seed, scheme, palette, lazy, onReady, className }: Cano
 
 type PhotoProps = {
   src: string
-  season: OvsSeason
+  season: CanopySeason
   scheme: "light" | "dark"
   /** Turn the photo upside down (looking up, any way round is still the sky). */
   turn?: boolean

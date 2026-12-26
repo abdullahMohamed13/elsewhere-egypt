@@ -2,7 +2,7 @@
 
 import { Canopy, PhotoCanopy } from "@/src/components/studio-landing/canopy"
 import { Logo, WordMorph } from "@/src/components/studio-landing/visuals"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "usePhoto" | "photo" | "season" | "scheme" | "onHeroReady" | "setPhotoFail" | "seed" | "palette" | "gust" | "status" | "hero" | "logos" | "still" | "uid" | "go">
 

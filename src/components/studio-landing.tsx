@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { SEASONS, type OvsPalette } from "./studio-landing/canopy"
+import { SEASONS, type CanopyPalette } from "./studio-landing/canopy"
 import { animateQuoteReveal, setupStudioLandingMotion } from "@/src/lib/motion"
 import {
   DEFAULT_CASES,
@@ -34,30 +34,30 @@ import FooterSection from "./sections/FooterSection"
 import { useLiquidNotification } from "./ui/liquid-glass-notification"
 import "../styles/studio-landing.css"
 import type {
-  OvsCase,
-  OvsLogo,
-  OvsPlan,
-  OvsQuote,
-  OvsService,
+  CaseStudy,
+  BrandLogo,
+  PricingPlan,
+  Testimonial,
+  StudioService,
   StudioLandingProps,
-} from "@/src/types/studio"
+} from "@/src/types/portfolio-types"
 
 export type {
-  OvsCase,
-  OvsFaq,
-  OvsLink,
-  OvsLogo,
-  OvsMark,
-  OvsMock,
-  OvsPlan,
-  OvsQuote,
-  OvsSeason,
-  OvsService,
-  OvsServiceArt,
-  OvsStat,
-  OvsStep,
+  CaseStudy,
+  FaqItem,
+  StudioLink,
+  BrandLogo,
+  BrandMark,
+  ProjectMockup,
+  PricingPlan,
+  Testimonial,
+  CanopySeason,
+  StudioService,
+  ServiceArtwork,
+  StudioStat,
+  ProcessStep,
   StudioLandingProps,
-} from "@/src/types/studio"
+} from "@/src/types/portfolio-types"
 
 const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
@@ -71,13 +71,13 @@ export default function StudioLanding({
   links = DEFAULT_LINKS,
   status = null,
   hero,
-  logos = DEFAULT_LOGOS as OvsLogo[],
+  logos = DEFAULT_LOGOS as BrandLogo[],
   manifesto = DEFAULT_MANIFESTO,
   stats = DEFAULT_STATS,
   services,
   work,
   process,
-  quotes = DEFAULT_QUOTES as OvsQuote[],
+  quotes = DEFAULT_QUOTES as Testimonial[],
   pricing,
   faq,
   cta = DEFAULT_CTA,
@@ -104,20 +104,20 @@ export default function StudioLanding({
     kicker: services?.kicker || "What we grow",
     title: services?.title || "One team for the brand, the product and the code behind it.",
     text: services?.text || "Pick a single sprint or keep the whole crew. Either way you get senior people who have shipped this before.",
-    items: services?.items || (DEFAULT_SERVICES as OvsService[]),
+    items: services?.items || (DEFAULT_SERVICES as StudioService[]),
   }
   const wk = work === null ? null : {
     kicker: work?.kicker || "Selected work",
     title: work?.title || "Products we helped grow.",
     next: work?.next || "Your product, next",
-    items: work?.items || (DEFAULT_CASES as OvsCase[]),
+    items: work?.items || (DEFAULT_CASES as CaseStudy[]),
   }
   const pr = process === null ? null : { kicker: process?.kicker || "How we work", title: process?.title || "From seed to canopy in eight weeks.", steps: process?.steps || DEFAULT_STEPS }
   const pc = pricing === null ? null : {
     kicker: pricing?.kicker || "Engagements",
     title: pricing?.title || "Simple pricing. No surprises at the end of the month.",
     text: pricing?.text || "Every engagement starts with a free 30-minute call and a written plan.",
-    plans: pricing?.plans || (DEFAULT_PLANS as OvsPlan[]),
+    plans: pricing?.plans || (DEFAULT_PLANS as PricingPlan[]),
     quarterlyNote: pricing?.quarterlyNote || "Save 10%",
     billingToggle: pricing?.billingToggle,
   }

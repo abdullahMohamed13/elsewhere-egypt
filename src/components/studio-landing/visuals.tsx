@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { gsap } from "gsap"
-import type { OvsCase, OvsLogo, OvsMark, OvsMock, OvsServiceArt } from "@/src/types/studio"
+import type { CaseStudy, BrandLogo, BrandMark, ProjectMockup, ServiceArtwork } from "@/src/types/portfolio-types"
 import { BrandServiceIcon, CodeServiceIcon, ProductServiceIcon, SiteServiceIcon, SystemServiceIcon } from "@/src/assets/icons"
 import { CONDENSE, NBSP } from "@/src/data/studio-landing"
 import { mulberry32 } from "./canopy"
@@ -11,7 +11,7 @@ const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.use
 
 /* ------------------------------------------------------------------- marks */
 
-export function Mark({ kind, uid }: { kind?: OvsMark; uid: string }) {
+export function Mark({ kind, uid }: { kind?: BrandMark; uid: string }) {
   const common = { className: "ovs-svg", viewBox: "0 0 24 24", "aria-hidden": true as const }
   switch (kind) {
     case "watch":
@@ -72,7 +72,7 @@ export function BrandMark() {
   )
 }
 
-export function Logo({ logo, uid }: { logo: OvsLogo; uid: string }) {
+export function Logo({ logo, uid }: { logo: BrandLogo; uid: string }) {
   return (
     <span className={"ovs-logo ovs-logo-" + (logo.type || "sans")}>
       <Mark kind={logo.mark} uid={uid} />
@@ -199,7 +199,7 @@ export function Magnet({ children, className, onClick, href, label }: { children
 
 /* ------------------------------------------------------- service previews */
 
-export function ServiceArt({ art }: { art?: OvsServiceArt }) {
+export function ServiceArt({ art }: { art?: ServiceArtwork }) {
   switch (art) {
     case "brand":
       return <BrandServiceIcon />
@@ -216,7 +216,7 @@ export function ServiceArt({ art }: { art?: OvsServiceArt }) {
 
 /* -------------------------------------------------------------- case mocks */
 
-export function CaseMock({ mock, name }: { mock?: OvsMock; name: string }) {
+export function CaseMock({ mock, name }: { mock?: ProjectMockup; name: string }) {
   if (mock === "mobile")
     return (
       <div className="ovs-mock ovs-mock-phone" data-mock>

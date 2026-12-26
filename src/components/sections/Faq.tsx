@@ -1,7 +1,7 @@
 "use client"
 
 import { Kicker, Split } from "@/src/components/studio-landing/visuals"
-import type { StudioLandingSectionsProps } from "@/src/types/studio-landing-sections"
+import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "faq" | "uid" | "copied" | "email" | "copyEmail" | "faqOpen" | "setFaqOpen">
 

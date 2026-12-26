@@ -38,7 +38,6 @@ export default function HeroSection(props: Props) {
             <div className="ovs-copy">
               {status ? (
                 <p className="ovs-status">
-                  <i />
                   {status}
                 </p>
               ) : null}

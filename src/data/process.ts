@@ -1,8 +1,8 @@
 import type { ProcessStep } from "@/src/types/portfolio-types"
 
 export const processSteps: ProcessStep[] = [
-  { name: "Ground", when: "First, we listen", title: "Get clear", text: "We learn what makes your business different, who it is for, and what the website needs to make easier." },
-  { name: "Shape", when: "Then, we design", title: "Find the direction", text: "We map the story and build a visual direction that feels unmistakably yours before development begins." },
-  { name: "Build", when: "Make it real", title: "Design and develop", text: "Your site takes shape in the browser. You can review real progress, share feedback, and see the details come together." },
-  { name: "Grow", when: "Out in the world", title: "Launch with confidence", text: "We check the whole experience, help you publish, and leave you with a site you can keep building on." },
+  { name: "Listen", when: "Start with a conversation", title: "Find your kind of trip", text: "We hear what you’re drawn to, how you like to travel and what would make this time in Egypt matter to you." },
+  { name: "Shape", when: "Bring the pieces together", title: "Choose a considered route", text: "We match the right places, local hosts and pace, then share a clear itinerary with the details in place." },
+  { name: "Meet", when: "Travel in good company", title: "Set out with your group", text: "Your host takes care of the moving parts while you make space for conversation, discovery and the unexpected." },
+  { name: "Remember", when: "Take it home with you", title: "Leave with a fuller picture", text: "We check in along the way and make sure you have the practical details and local context to travel comfortably." },
 ]

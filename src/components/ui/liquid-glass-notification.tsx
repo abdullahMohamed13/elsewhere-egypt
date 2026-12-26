@@ -30,7 +30,7 @@ export function useLiquidNotification() {
 
 function BrandMark() {
   return (
-    <svg className="notification-logo" viewBox="0 0 100 100" role="img" aria-label="Groundwork">
+    <svg className="notification-logo" viewBox="0 0 100 100" role="img" aria-label="Elsewhere Egypt">
       <rect width="100" height="100" rx="24" fill="#0b170e" />
       <g fill="#f4f6f0">
         <path d="M50 5c-8 7-10 14 0 27 10-13 8-20 0-27Z" />
@@ -151,7 +151,7 @@ function NotificationCard({
         <div className="notification-icon"><BrandMark /></div>
         <div className="notification-content">
           <div className="notification-topline">
-            <span className="notification-app">Groundwork</span>
+            <span className="notification-app">Elsewhere Egypt</span>
             <span className="notification-time">Now</span>
           </div>
           <h3 className="notification-title">{notification.title}</h3>

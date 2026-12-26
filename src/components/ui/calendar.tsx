@@ -26,7 +26,7 @@ export function Calendar({ selected, onSelect }: CalendarProps) {
         "--rdp-accent-background-color": "#e8ecdf",
         color: "#455a35",
       } as CSSProperties}
-      aria-label="Choose a preferred call date"
+      aria-label="Choose a preferred journey enquiry date"
     />
   )
 }

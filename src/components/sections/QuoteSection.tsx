@@ -12,7 +12,7 @@ export default function QuoteSection(props: Props) {
   return (
     <>
 {curQuote ? (
-          <section className="ovs-shade" data-sec="quotes" aria-label="What founders say" onPointerEnter={() => setQuotePaused(true)} onPointerLeave={() => setQuotePaused(false)} onFocus={() => setQuotePaused(true)} onBlur={() => setQuotePaused(false)}>
+          <section className="ovs-shade" data-sec="quotes" aria-label="What travelers say" onPointerEnter={() => setQuotePaused(true)} onPointerLeave={() => setQuotePaused(false)} onFocus={() => setQuotePaused(true)} onBlur={() => setQuotePaused(false)}>
             {usePhoto ? <div className="ovs-shade-photo" aria-hidden="true" style={{ backgroundImage: "url(" + photo + ")" }} /> : null}
             <div className="ovs-dapple" aria-hidden="true">
               <i />
@@ -23,7 +23,7 @@ export default function QuoteSection(props: Props) {
             <div className="ovs-wrap ovs-quote-wrap">
               <p className="ovs-kicker ovs-kicker-light" data-rv>
                 <span className="ovs-kicker-n">( ✦ )</span>
-                <span>In the shade, with founders</span>
+                <span>In the shade, with fellow travelers</span>
               </p>
               <figure className="ovs-quote" data-quote aria-live="polite">
                 <blockquote>

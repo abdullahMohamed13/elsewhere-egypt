@@ -2,9 +2,16 @@ import type { Metadata } from "next"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Groundwork Studio — Websites with a point of view",
+  title: "Elsewhere Egypt — Small-group journeys beyond the usual",
   description:
-    "Groundwork is an independent design and development studio making thoughtful websites for hospitality, culture, and people-led brands.",
+    "Elsewhere Egypt creates thoughtfully curated small-group journeys through Egypt, shaped by local culture, hidden destinations, food, nature and genuine encounters.",
+  openGraph: {
+    title: "Elsewhere Egypt — See Egypt from somewhere else",
+    description: "Small-group journeys through Egypt, shaped by local culture, food, nature and the people who call it home.",
+    siteName: "Elsewhere Egypt",
+    type: "website",
+    locale: "en_EG",
+  },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

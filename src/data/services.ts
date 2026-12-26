@@ -1,8 +1,8 @@
 import type { StudioService } from "@/src/types/portfolio-types"
 
 export const services: StudioService[] = [
-  { title: "Brand direction", art: "brand", time: "Find your point of view", text: "A clear visual identity that gives your business a distinct voice before the first page is designed.", tags: ["Positioning", "Visual identity", "Typography", "Art direction"] },
-  { title: "Website design", art: "site", time: "Make it feel like you", text: "A considered, easy-to-use website shaped around what your visitors need to understand and do.", tags: ["Structure", "UX and UI", "Responsive design", "Prototyping"] },
-  { title: "Web development", art: "code", time: "Bring it to life", text: "A fast, polished build with the details, transitions, and responsive behavior that make the design work in the real world.", tags: ["Next.js", "Interactions", "Accessibility", "Performance"] },
-  { title: "Content and launch", art: "product", time: "Ready for the world", text: "The final words, imagery, and launch checks that help your new site tell a coherent story from the first visit.", tags: ["Content direction", "CMS setup", "SEO basics", "Launch support"] },
+  { title: "Small-group journeys", art: "brand", time: "Room to really be there", text: "Thoughtful routes for a handful of travelers, with time to meet people and follow the day at a human pace.", tags: ["Small groups", "Local hosts", "Unhurried days", "Carefully chosen stays"] },
+  { title: "Culture and community", art: "site", time: "Meet Egypt up close", text: "Visits shaped with local makers, guides and communities, with curiosity and respect at the center.", tags: ["Local encounters", "Living heritage", "Independent places", "Meaningful exchange"] },
+  { title: "Food and place", art: "code", time: "Follow the good things", text: "Market mornings, home-style cooking and neighborhood tables that reveal a place through what people eat.", tags: ["Markets", "Regional food", "Home cooking", "Shared tables"] },
+  { title: "Nature and escape", art: "product", time: "Take the slower road", text: "Desert, oasis and riverside escapes planned with trusted local partners and care for the landscapes we enter.", tags: ["Oases", "Desert journeys", "Nile life", "Responsible travel"] },
 ]

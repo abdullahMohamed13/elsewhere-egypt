@@ -57,7 +57,7 @@ export default function ProgressIndicator({ step, canContinue, onBack, onContinu
           {step === 3 ? (
             <span className="booking-progress-finish">
               <CircleCheck aria-hidden="true" size={16} />
-              Book the call
+              Send enquiry
             </span>
           ) : (
             <>

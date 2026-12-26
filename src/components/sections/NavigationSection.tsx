@@ -40,7 +40,7 @@ export default function NavigationSection(props: Props) {
               </button>
             ) : null}
             <Magnet className="ovs-btn ovs-btn-dark ovs-nav-cta" href="#contact" onClick={book("nav")}>
-              <span>Book a call</span>
+              <span>Plan a journey</span>
               <Arrow />
             </Magnet>
             <button ref={menuBtn} type="button" className="ovs-icon-btn ovs-burger" aria-expanded={menu} aria-controls={uid + "menu"} aria-label="Menu" onClick={() => setMenu((m) => !m)}>
@@ -58,7 +58,7 @@ export default function NavigationSection(props: Props) {
           </a>
         ))}
         <a href="#contact" className="ovs-btn ovs-btn-dark" onClick={book("menu")} style={{ "--i": links.length } as React.CSSProperties}>
-          Book a call <Arrow />
+          Plan a journey <Arrow />
         </a>
       </div>
     </>

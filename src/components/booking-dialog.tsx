@@ -14,9 +14,9 @@ type BookingDialogProps = {
 
 const stepTitles = ["Choose a date", "Your name", "Your email"] as const
 const stepDescriptions = [
-  "Pick a day for your intro call.",
+  "Choose a date for a conversation about your trip.",
   "Tell us what to call you.",
-  "Where should we send your booking details?",
+  "Where should we send your journey details?",
 ] as const
 
 export default function BookingDialog({ open, onOpenChange }: BookingDialogProps) {
@@ -90,7 +90,7 @@ export default function BookingDialog({ open, onOpenChange }: BookingDialogProps
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!date || !name.trim() || !email.trim()) {
-      notify({ title: "Booking details needed", message: "Add your name and email, and choose a date for your call." })
+      notify({ title: "A few details first", message: "Add your name and email, and choose a date to talk through your journey." })
       return
     }
 
@@ -98,7 +98,7 @@ export default function BookingDialog({ open, onOpenChange }: BookingDialogProps
       dateStyle: "full",
       timeZone: "Africa/Cairo",
     }).format(date)
-    notify({ title: "Booking request received", message: `Thanks, ${name.trim()}. Your preferred date is ${formattedDate}. We’ll follow up at ${email.trim()}.` })
+    notify({ title: "Journey enquiry received", message: `Thanks, ${name.trim()}. Your preferred date is ${formattedDate}. We’ll follow up at ${email.trim()}.` })
     handleOpenChange(false)
   }
 

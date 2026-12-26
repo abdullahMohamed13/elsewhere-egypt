@@ -1,6 +1,6 @@
-# Groundwork Studio
+# Elsewhere Egypt
 
-An independent design and development studio portfolio for hospitality, wellness, culture, and other people-led brands. The site presents concept projects alongside services, process, pricing, and FAQs. Its booking form validates a visitor's details and opens a prefilled email draft.
+A curated travel and experiences brand for small-group journeys across Egypt. The site presents journeys, ways to explore, the planning process, packages, and travel FAQs. Its enquiry form collects a preferred date and contact details.
 
 ## Tech stack
 

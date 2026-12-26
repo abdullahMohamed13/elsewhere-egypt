@@ -25,6 +25,7 @@ function Clock({ timeZone }: { timeZone: string }) {
 
 export default function FooterSection(props: Props) {
   const { footer: ft, brand, newsletter, subscribe, uid, mail, setMail, mailState, setMailState, email, root, still, go } = props
+  const shortBrand = brand.replace(/ Egypt$/, "")
   return (
     <>
 {/* ---------------------------------------------------------- footer */}
@@ -33,13 +34,13 @@ export default function FooterSection(props: Props) {
           <div className="ovs-wrap">
             <div className={"ovs-foot-top" + (newsletter ? "" : " ovs-foot-top-simple")}>
               {newsletter ? <form className="ovs-news" onSubmit={subscribe} noValidate>
-                <label htmlFor={uid + "mail"}>Field notes, once a month. What we learn shipping for startups.</label>
+                <label htmlFor={uid + "mail"}>Field notes from Egypt, once a month.</label>
                 <div className="ovs-news-row">
                   <input
                     id={uid + "mail"}
                     type="email"
                     autoComplete="email"
-                    placeholder="you@startup.com"
+                    placeholder="you@example.com"
                     value={mail}
                     onChange={(e) => {
                       setMail(e.target.value)
@@ -87,13 +88,13 @@ export default function FooterSection(props: Props) {
             </div>
           </div>
           <div className="ovs-wordmark" data-wordmark aria-hidden="true">
-            {Array.from(brand).map((ch, i) => (
+            {Array.from(shortBrand).map((ch, i) => (
               <span key={i}>{ch}</span>
             ))}
           </div>
           <div className="ovs-wrap ovs-foot-bottom">
             <span>
-              © {new Date().getFullYear()} {brand} Studio
+              © {new Date().getFullYear()} {shortBrand}
             </span>
             <span>{ft.note}</span>
             <button type="button" className="ovs-top" onClick={() => root.current?.scrollIntoView({ behavior: still ? "auto" : "smooth" })}>

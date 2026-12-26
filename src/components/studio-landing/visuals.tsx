@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { gsap } from "gsap"
-import type { CaseStudy, BrandLogo, BrandMark, ProjectMockup, ServiceArtwork } from "@/src/types/portfolio-types"
+import type { CaseStudy, BrandLogo, BrandMark, ServiceArtwork } from "@/src/types/portfolio-types"
 import { BrandServiceIcon, CodeServiceIcon, ProductServiceIcon, SiteServiceIcon, SystemServiceIcon } from "@/src/assets/icons"
 import { CONDENSE, NBSP } from "@/src/data/studio-landing"
 import { mulberry32 } from "./canopy"
@@ -214,90 +214,7 @@ export function ServiceArt({ art }: { art?: ServiceArtwork }) {
   }
 }
 
-/* -------------------------------------------------------------- case mocks */
-
-export function CaseMock({ mock, name }: { mock?: ProjectMockup; name: string }) {
-  if (mock === "mobile")
-    return (
-      <div className="ovs-mock ovs-mock-phone" data-mock>
-        <div className="ovs-phone-notch" />
-        <p className="ovs-mk-sm">Shared balance</p>
-        <p className="ovs-mk-big">$8,240.12</p>
-        <div className="ovs-phone-split">
-          <span style={{ width: "58%" }} />
-          <span style={{ width: "42%" }} />
-        </div>
-        {["Groceries", "Rent", "Trip fund"].map((t, i) => (
-          <div className="ovs-mk-row" key={t}>
-            <i style={{ background: ["var(--ovs-accent)", "#7d9cc4", "#c9a865"][i] }} />
-            <span>{t}</span>
-            <b>{["$184", "$1,450", "$620"][i]}</b>
-          </div>
-        ))}
-      </div>
-    )
-  return (
-    <div className="ovs-mock" data-mock>
-      <div className="ovs-mk-bar">
-        <i />
-        <i />
-        <i />
-        <span>{name.toLowerCase()}.app</span>
-      </div>
-      <div className="ovs-mk-body">
-        <div className="ovs-mk-side">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} data-on={i === 1 ? "" : undefined} />
-          ))}
-        </div>
-        {mock === "chat" ? (
-          <div className="ovs-mk-main">
-            <div className="ovs-bubble">Pricing pushback, 3 min in. Try anchoring on the team plan.</div>
-            <div className="ovs-bubble ovs-bubble-me">Nice. Mention the onboarding call?</div>
-            <div className="ovs-bubble">Yes. Close rate goes up 18% when you do.</div>
-            <div className="ovs-mk-wave">
-              {Array.from({ length: 28 }, (_, i) => (
-                <i key={i} style={{ height: Math.round((6 + Math.abs(Math.sin(i * 1.7)) * 22) * 1000) / 1000 + "px" }} />
-              ))}
-            </div>
-          </div>
-        ) : mock === "doc" ? (
-          <div className="ovs-mk-main">
-            <p className="ovs-mk-sm">Visit summary, auto-drafted</p>
-            <p className="ovs-mk-h">Follow-up, knee pain</p>
-            {[92, 78, 86, 60].map((w, i) => (
-              <span className="ovs-mk-line" key={i} style={{ width: w + "%" }} />
-            ))}
-            <div className="ovs-mk-chips">
-              <span>ICD-10 M25.561</span>
-              <span>Plan reviewed</span>
-            </div>
-            {[70, 84].map((w, i) => (
-              <span className="ovs-mk-line" key={i} style={{ width: w + "%" }} />
-            ))}
-          </div>
-        ) : (
-          <div className="ovs-mk-main">
-            <div className="ovs-mk-kpis">
-              {[["Active crews", "2,048"], ["On site", "1,612"], ["Alerts", "3"]].map((k) => (
-                <div key={k[0]}>
-                  <span>{k[0]}</span>
-                  <b>{k[1]}</b>
-                </div>
-              ))}
-            </div>
-            <svg className="ovs-svg ovs-mk-chart" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 90 C 30 84, 50 70, 80 74 S 130 50, 160 54 S 210 30, 240 28 S 280 14, 300 10 V110 H0z" fill="var(--ovs-soft)" opacity="0.5" />
-              <path d="M0 90 C 30 84, 50 70, 80 74 S 130 50, 160 54 S 210 30, 240 28 S 280 14, 300 10" fill="none" stroke="var(--ovs-accent)" strokeWidth="2.5" />
-            </svg>
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-/* -------------------------------------------------------------- the tree */
+/*the tree */
 
 export function GrowingTree({ seed }: { seed: number }) {
   const stable = (value: number) => Math.round(value * 1000) / 1000

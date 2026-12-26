@@ -4,18 +4,13 @@ import * as React from "react"
 import { SEASONS, type CanopyPalette } from "./studio-landing/canopy"
 import { animateQuoteReveal, setupStudioLandingMotion } from "@/src/lib/motion"
 import {
-  DEFAULT_CASES,
   DEFAULT_CTA,
-  DEFAULT_FAQ,
   DEFAULT_FOOTER,
   DEFAULT_HERO,
   DEFAULT_LINKS,
   DEFAULT_LOGOS,
   DEFAULT_MANIFESTO,
-  DEFAULT_PLANS,
   DEFAULT_QUOTES,
-  DEFAULT_SERVICES,
-  DEFAULT_STEPS,
   DEFAULT_STATS,
 } from "@/src/data/studio-landing"
 import { isEmail, readScheme } from "@/src/utils/studio-landing"
@@ -34,11 +29,8 @@ import FooterSection from "./sections/FooterSection"
 import { useLiquidNotification } from "./ui/liquid-glass-notification"
 import "../styles/studio-landing.css"
 import type {
-  CaseStudy,
   BrandLogo,
-  PricingPlan,
   Testimonial,
-  StudioService,
   StudioLandingProps,
 } from "@/src/types/portfolio-types"
 
@@ -48,7 +40,6 @@ export type {
   StudioLink,
   BrandLogo,
   BrandMark,
-  ProjectMockup,
   PricingPlan,
   Testimonial,
   CanopySeason,
@@ -67,7 +58,7 @@ const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.use
 /* ------------------------------------------------------------- the page */
 
 export default function StudioLanding({
-  brand = "Groundwork",
+  brand = "Elsewhere Egypt",
   links = DEFAULT_LINKS,
   status = null,
   hero,
@@ -82,7 +73,7 @@ export default function StudioLanding({
   faq,
   cta = DEFAULT_CTA,
   footer = DEFAULT_FOOTER,
-  email = "hello@groundwork.studio",
+  email = "hello@elsewhereegypt.com",
   newsletter = false,
   currency = "$",
   season = "summer",
@@ -100,29 +91,13 @@ export default function StudioLanding({
   const root = React.useRef(null as HTMLDivElement | null)
   const H = { ...DEFAULT_HERO, ...hero }
   const words = H.words && H.words.length ? H.words : DEFAULT_HERO.words
-  const svc = services === null ? null : {
-    kicker: services?.kicker || "What we grow",
-    title: services?.title || "One team for the brand, the product and the code behind it.",
-    text: services?.text || "Pick a single sprint or keep the whole crew. Either way you get senior people who have shipped this before.",
-    items: services?.items || (DEFAULT_SERVICES as StudioService[]),
-  }
-  const wk = work === null ? null : {
-    kicker: work?.kicker || "Selected work",
-    title: work?.title || "Products we helped grow.",
-    next: work?.next || "Your product, next",
-    items: work?.items || (DEFAULT_CASES as CaseStudy[]),
-  }
-  const pr = process === null ? null : { kicker: process?.kicker || "How we work", title: process?.title || "From seed to canopy in eight weeks.", steps: process?.steps || DEFAULT_STEPS }
-  const pc = pricing === null ? null : {
-    kicker: pricing?.kicker || "Engagements",
-    title: pricing?.title || "Simple pricing. No surprises at the end of the month.",
-    text: pricing?.text || "Every engagement starts with a free 30-minute call and a written plan.",
-    plans: pricing?.plans || (DEFAULT_PLANS as PricingPlan[]),
-    quarterlyNote: pricing?.quarterlyNote || "Save 10%",
-    billingToggle: pricing?.billingToggle,
-  }
-  const fq = faq === null ? null : { kicker: faq?.kicker || "Questions", title: faq?.title || "Things founders ask us first.", text: faq?.text || "Anything else, write to us. A founder answers every email.", items: faq?.items || DEFAULT_FAQ }
-  const ft = footer === null ? null : {
+  const svc = services ?? null
+  const wk = work ?? null
+  const pr = process ?? null
+  const pc = pricing ?? null
+  const fq = faq ?? null
+
+	const ft = footer === null ? null : {
     columns: footer?.columns || DEFAULT_FOOTER.columns,
     city: footer?.city || DEFAULT_FOOTER.city,
     timeZone: footer?.timeZone || DEFAULT_FOOTER.timeZone,

@@ -10,8 +10,6 @@ export type ServiceArtwork = "brand" | "product" | "site" | "code" | "system"
 
 export type StudioService = { title: string; text: string; tags: string[]; time: string; art?: ServiceArtwork }
 
-export type ProjectMockup = "dashboard" | "chat" | "doc" | "mobile"
-
 export type CaseStudy = {
   client: string
   mark?: BrandMark
@@ -19,8 +17,8 @@ export type CaseStudy = {
   title: string
   metric: string
   metricLabel: string
-  year: string
-  mock?: ProjectMockup
+  /** Optional local or remote image for the journey card. */
+  image?: import("next/image").ImageProps["src"]
   /** Two colours for the card's backdrop. */
   tint?: [string, string]
   href?: string
@@ -68,12 +66,12 @@ export interface StudioLandingProps {
   logos?: BrandLogo[]
   manifesto?: { kicker?: string; text?: string } | null
   stats?: StudioStat[] | null
-  services?: { kicker?: string; title?: string; text?: string; items?: StudioService[] } | null
-  work?: { kicker?: string; title?: string; items?: CaseStudy[]; next?: string } | null
-  process?: { kicker?: string; title?: string; steps?: ProcessStep[] } | null
+  services?: { kicker: string; title: string; text: string; items: StudioService[] } | null
+  work?: { kicker: string; title: string; items: CaseStudy[]; next: string } | null
+  process?: { kicker: string; title: string; steps: ProcessStep[] } | null
   quotes?: Testimonial[] | null
-  pricing?: { kicker?: string; title?: string; text?: string; plans?: PricingPlan[]; quarterlyNote?: string; billingToggle?: boolean } | null
-  faq?: { kicker?: string; title?: string; text?: string; items?: FaqItem[] } | null
+  pricing?: { kicker: string; title: string; text: string; plans: PricingPlan[]; quarterlyNote?: string; billingToggle?: boolean } | null
+  faq?: { kicker: string; title: string; text: string; items: FaqItem[] } | null
   cta?: { title?: string; text?: string; button?: string } | null
   footer?: { columns?: { title: string; links: StudioLink[] }[]; city?: string; timeZone?: string; note?: string } | null
   /** Hide the signup form when the site has no mailing-list service. */

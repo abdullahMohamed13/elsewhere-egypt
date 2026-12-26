@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { Arrow } from "@/src/assets/icons"
-import { BrandMark, CaseMock, Kicker, Mark, Split } from "@/src/components/studio-landing/visuals"
+import { BrandMark, Kicker, Mark, Split } from "@/src/components/studio-landing/visuals"
 import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
 
 type Props = Pick<StudioLandingSectionsProps, "work" | "caseIndex" | "uid" | "go" | "book">
@@ -35,15 +36,14 @@ export default function WorkSection(props: Props) {
                   <article key={c.client + i} className="ovs-card" data-card style={{ "--t1": (c.tint || ["#dfe8d6", "#9fbf7a"])[0], "--t2": (c.tint || ["#dfe8d6", "#9fbf7a"])[1] } as React.CSSProperties}>
                     <a href={c.href || "#contact"} onClick={c.href ? undefined : go("#contact")} className="ovs-card-link" aria-label={c.client + ": " + c.title}>
                       <div className="ovs-card-art">
-                        <span className="ovs-card-sun" />
-                        <CaseMock mock={c.mock} name={c.client} />
+                        {c.image ? <Image className="ovs-card-image" src={c.image} alt="" fill sizes="(max-width: 760px) 100vw, 760px" /> : null}
                       </div>
                       <div className="ovs-card-meta">
                         <p className="ovs-card-client">
                           <Mark kind={c.mark} uid={uid + "c" + i} />
                           {c.client}
                           <span>
-                            {c.kind} · {c.year}
+                            {c.kind}
                           </span>
                         </p>
                         <h3 className="ovs-card-title">{c.title}</h3>
@@ -60,7 +60,7 @@ export default function WorkSection(props: Props) {
                     <BrandMark />
                     <span className="ovs-card-next-t">{wk.next}</span>
                     <span className="ovs-btn ovs-btn-dark">
-                      Start a project <Arrow />
+                      Find your next journey <Arrow />
                     </span>
                   </a>
                 </article>

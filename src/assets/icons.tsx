@@ -1,3 +1,24 @@
+export function BrandMark() {
+  return (
+    <svg className="notification-logo" viewBox="0 0 100 100" role="img" aria-label="Elsewhere Egypt">
+      <rect width="100" height="100" rx="24" fill="#0b170e" />
+      <g fill="#f4f6f0">
+        <path d="M50 5c-8 7-10 14 0 27 10-13 8-20 0-27Z" />
+        <path d="M50 95c8-7 10-14 0-27-10 13-8 20 0 27Z" />
+        <path d="M5 50c7 8 14 10 27 0C19 40 12 42 5 50Z" />
+        <path d="M95 50c-7-8-14-10-27 0 13 10 20 8 27 0Z" />
+      </g>
+      <g fill="#c7d98e">
+        <path d="M18 18c-2 12 1 19 16 21-2-15-9-18-16-21Z" />
+        <path d="M82 18c2 12-1 19-16 21 2-15 9-18 16-21Z" />
+        <path d="M18 82c-2-12 1-19 16-21-2 15-9 18-16 21Z" />
+        <path d="M82 82c2-12-1-19-16-21 2 15 9 18 16 21Z" />
+        <circle cx="50" cy="50" r="8" />
+      </g>
+    </svg>
+  )
+}
+
 export function Arrow() {
   return (
     <svg className="ovs-svg ovs-arrow" viewBox="0 0 16 16" aria-hidden="true">

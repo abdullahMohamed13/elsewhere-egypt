@@ -1,5 +1,6 @@
 import Clock from "@/src/utils/Clock";
 import type { LandingPageProps } from "@/src/types/portfolio-types";
+import { Clock1, Clock10 } from "lucide-react";
 
 type FooterData = NonNullable<LandingPageProps["footer"]>;
 
@@ -39,7 +40,7 @@ export default function Footer({
 							<p>{city}</p>
 							<ul>
 								<li className="ovs-clock">
-									<i />
+									<Clock1 />
 									<Clock timeZone={timeZone} />
 								</li>
 								<li>
@@ -62,7 +63,7 @@ export default function Footer({
 				<span>{note}</span>
 				<button
 					type="button"
-					className="ovs-top"
+					className="ovs-top underline"
 					onClick={() =>
 						window.scrollTo({
 							top: 0,
@@ -73,20 +74,6 @@ export default function Footer({
 					}
 				>
 					Back to top
-					<svg
-						className="ovs-svg ovs-arrow"
-						viewBox="0 0 16 16"
-						aria-hidden="true"
-					>
-						<path
-							d="M8 13V3M4 7l4-4 4 4"
-							fill="none"
-							stroke="currentColor"
-							strokeWidth="1.6"
-							strokeLinecap="round"
-							strokeLinejoin="round"
-						/>
-					</svg>
 				</button>
 			</div>
 		</footer>

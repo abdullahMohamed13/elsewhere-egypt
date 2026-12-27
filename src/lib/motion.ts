@@ -657,16 +657,14 @@ export function setupLandingPageMotion(
 						{ attr: { cy: 70 }, duration: 4, ease: "none" },
 						0,
 					);
-					proc
-						.querySelectorAll(".ovs-step")
-						.forEach((st) =>
-							ScrollTrigger.create({
-								trigger: st,
-								start: "top 62%",
-								end: "bottom 62%",
-								toggleClass: { targets: st, className: "ovs-on" },
-							}),
-						);
+					proc.querySelectorAll(".ovs-step").forEach((st) =>
+						ScrollTrigger.create({
+							trigger: st,
+							start: "top 62%",
+							end: "bottom 62%",
+							toggleClass: { targets: st, className: "ovs-on" },
+						}),
+					);
 				}
 
 				/* 8. finale: you drop back down into the trees */

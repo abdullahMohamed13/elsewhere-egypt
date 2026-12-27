@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Elsewhere Egypt | Small-group journeys beyond the usual",
   description:
     "Elsewhere Egypt creates thoughtfully curated small-group journeys through Egypt, shaped by local culture, hidden destinations, food, nature and genuine encounters.",
+  icons: {
+    icon: "/favicon.ico?v=2",
+    shortcut: "/favicon.ico?v=2",
+  },
   openGraph: {
     title: "Elsewhere Egypt | See Egypt from somewhere else",
     description: "Small-group journeys through Egypt, shaped by local culture, food, nature and the people who call it home.",

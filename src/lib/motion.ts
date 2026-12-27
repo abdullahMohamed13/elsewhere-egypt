@@ -3,7 +3,7 @@
 import * as React from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { formatNumber } from "@/src/utils/studio-landing"
+import { formatNumber } from "@/src/utils/landing-utils"
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger)
 
@@ -53,7 +53,7 @@ export function resetPlanCard(el: HTMLElement) {
   gsap.to(el, { rotateY: 0, rotateX: 0, duration: 0.9, ease: "elastic.out(1,0.5)" })
 }
 
-export function setupStudioLandingMotion(
+export function setupLandingPageMotion(
   root: HTMLElement | null,
   { heroIn, heroReady, gust, setCaseIdx }: {
     heroIn: React.MutableRefObject<null | (() => void)>

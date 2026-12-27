@@ -10,7 +10,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react"
-import { BrandMark } from "@/src/assets/icons"
+import { NotificationBrandMark } from "@/src/assets/icons"
 
 type NotificationData = {
   id: number
@@ -128,7 +128,7 @@ function NotificationCard({
       }}
     >
       <div className="notification-main">
-        <div className="notification-icon"><BrandMark /></div>
+        <div className="notification-icon"><NotificationBrandMark /></div>
         <div className="notification-content">
           <div className="notification-topline">
             <span className="notification-app">Elsewhere Egypt</span>

@@ -1,5 +1,5 @@
-import StudioSite from "../src/components/studio-site"
+import LandingRoute from "../src/components/landing/LandingRoute"
 
 export default function Home() {
-  return <StudioSite />
+  return <LandingRoute />
 }

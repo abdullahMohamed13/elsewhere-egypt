@@ -1,91 +1,125 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import Image from "next/image"
-import { Arrow } from "@/src/assets/icons"
-import { BrandMark, Kicker, Mark, Split } from "@/src/components/studio-landing/visuals"
-import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props"
+import * as React from "react";
+import Image from "next/image";
+import { Arrow, BrandMark } from "@/src/assets/icons";
+import { Kicker, Mark, Split } from "@/src/components/landing/visuals";
+import type { PageSectionProps } from "@/src/types/page-section-props";
 
-type Props = Pick<StudioLandingSectionsProps, "work" | "caseIndex" | "uid" | "go" | "book">
+type Props = Pick<
+	PageSectionProps,
+	"work" | "caseIndex" | "uid" | "go" | "book"
+>;
 
-function ProjectImage({ src }: { src: NonNullable<NonNullable<StudioLandingSectionsProps["work"]>["items"][number]["image"]> }) {
-  const [loaded, setLoaded] = React.useState(false)
+function ProjectImage({
+	src,
+}: {
+	src: NonNullable<
+		NonNullable<PageSectionProps["work"]>["items"][number]["image"]
+	>;
+}) {
+	const [loaded, setLoaded] = React.useState(false);
 
-  return (
-    <>
-      {!loaded ? <span className="ovs-card-image-skeleton" aria-hidden="true" /> : null}
-      <Image
-        className={`ovs-card-image${loaded ? " is-loaded" : ""}`}
-        src={src}
-        alt=""
-        fill
-        sizes="(max-width: 760px) 100vw, 760px"
-        onLoad={() => setLoaded(true)}
-      />
-    </>
-  )
+	return (
+		<>
+			{!loaded ? (
+				<span className="ovs-card-image-skeleton" aria-hidden="true" />
+			) : null}
+			<Image
+				className={`ovs-card-image${loaded ? " is-loaded" : ""}`}
+				src={src}
+				alt=""
+				fill
+				sizes="(max-width: 760px) 100vw, 760px"
+				onLoad={() => setLoaded(true)}
+			/>
+		</>
+	);
 }
 
 export default function WorkSection(props: Props) {
-  const { work: wk, caseIndex: caseIdx, uid, go, book } = props
-  return (
-    <>
-{wk ? (
-          <section className="ovs-work" data-work data-sec="work" aria-labelledby={uid + "wk"}>
-            <div className="ovs-work-stage" data-workstage>
-              <div className="ovs-wrap ovs-work-head">
-                <div>
-                  <Kicker n="03" text={wk.kicker} />
-                  <span id={uid + "wk"}>
-                    <Split text={wk.title} className="ovs-h2" />
-                  </span>
-                </div>
-                <div className="ovs-work-meter" aria-hidden="true">
-                  <span className="ovs-work-count">
-                    {String(caseIdx + 1).padStart(2, "0")} / {String(wk.items.length + 1).padStart(2, "0")}
-                  </span>
-                  <span className="ovs-work-track">
-                    <i data-bar />
-                  </span>
-                </div>
-              </div>
-              <div className="ovs-track" data-track>
-                {wk.items.map((c, i) => (
-                  <article key={c.client + i} className="ovs-card" data-card style={{ "--t1": (c.tint || ["#dfe8d6", "#9fbf7a"])[0], "--t2": (c.tint || ["#dfe8d6", "#9fbf7a"])[1] } as React.CSSProperties}>
-                    <a href={c.href || "#contact"} onClick={c.href ? undefined : go("#contact")} className="ovs-card-link" aria-label={c.client + ": " + c.title}>
-                      <div className="ovs-card-art">
-                        {c.image ? <ProjectImage src={c.image} /> : null}
-                      </div>
-                      <div className="ovs-card-meta">
-                        <p className="ovs-card-client">
-                          <Mark kind={c.mark} uid={uid + "c" + i} />
-                          {c.client}
-                          <span>
-                            {c.kind}
-                          </span>
-                        </p>
-                        <h3 className="ovs-card-title">{c.title}</h3>
-                        <p className="ovs-card-metric">
-                          <b>{c.metric}</b>
-                          <span>{c.metricLabel}</span>
-                        </p>
-                      </div>
-                    </a>
-                  </article>
-                ))}
-                <article className="ovs-card ovs-card-next" data-card>
-                  <a href="#contact" onClick={book("work")} className="ovs-card-link">
-                    <BrandMark />
-                    <span className="ovs-card-next-t">{wk.next}</span>
-                    <span className="ovs-btn ovs-btn-dark">
-                      Find your next journey <Arrow />
-                    </span>
-                  </a>
-                </article>
-              </div>
-            </div>
-          </section>
-        ) : null}
-    </>
-  )
+	const { work: wk, caseIndex: caseIdx, uid, go, book } = props;
+	return (
+		<>
+			{wk ? (
+				<section
+					className="ovs-work"
+					data-work
+					data-sec="work"
+					aria-labelledby={uid + "wk"}
+				>
+					<div className="ovs-work-stage" data-workstage>
+						<div className="ovs-wrap ovs-work-head">
+							<div>
+								<Kicker n="03" text={wk.kicker} />
+								<span id={uid + "wk"}>
+									<Split text={wk.title} className="ovs-h2" />
+								</span>
+							</div>
+							<div className="ovs-work-meter" aria-hidden="true">
+								<span className="ovs-work-count">
+									{String(caseIdx + 1).padStart(2, "0")} /{" "}
+									{String(wk.items.length + 1).padStart(2, "0")}
+								</span>
+								<span className="ovs-work-track">
+									<i data-bar />
+								</span>
+							</div>
+						</div>
+						<div className="ovs-track" data-track>
+							{wk.items.map((c, i) => (
+								<article
+									key={c.client + i}
+									className="ovs-card"
+									data-card
+									style={
+										{
+											"--t1": (c.tint || ["#dfe8d6", "#9fbf7a"])[0],
+											"--t2": (c.tint || ["#dfe8d6", "#9fbf7a"])[1],
+										} as React.CSSProperties
+									}
+								>
+									<a
+										href={c.href || "#contact"}
+										onClick={c.href ? undefined : go("#contact")}
+										className="ovs-card-link"
+										aria-label={c.client + ": " + c.title}
+									>
+										<div className="ovs-card-art">
+											{c.image ? <ProjectImage src={c.image} /> : null}
+										</div>
+										<div className="ovs-card-meta">
+											<p className="ovs-card-client">
+												<Mark kind={c.mark} uid={uid + "c" + i} />
+												{c.client}
+												<span>{c.kind}</span>
+											</p>
+											<h3 className="ovs-card-title">{c.title}</h3>
+											<p className="ovs-card-metric">
+												<b>{c.metric}</b>
+												<span>{c.metricLabel}</span>
+											</p>
+										</div>
+									</a>
+								</article>
+							))}
+							<article className="ovs-card ovs-card-next" data-card>
+								<a
+									href="#contact"
+									onClick={book("work")}
+									className="ovs-card-link"
+								>
+									<BrandMark />
+									<span className="ovs-card-next-t">{wk.next}</span>
+									<span className="ovs-btn ovs-btn-dark">
+										Find your next journey <Arrow />
+									</span>
+								</a>
+							</article>
+						</div>
+					</div>
+				</section>
+			) : null}
+		</>
+	);
 }

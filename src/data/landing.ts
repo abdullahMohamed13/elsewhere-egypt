@@ -1,11 +1,11 @@
-import type { StudioLandingProps } from "@/src/types/portfolio-types";
+import type { LandingPageProps } from "@/src/types/portfolio-types";
 import { faq } from "./faq";
 import { plans } from "./pricing";
 import { processSteps } from "./process";
 import { projects } from "./projects";
 import { services } from "./services";
 
-export const landingContent: Omit<StudioLandingProps, "onBook"> = {
+export const landingContent: Omit<LandingPageProps, "onBook"> = {
 	brand: "Elsewhere Egypt",
 	links: [
 		{ label: "Journeys", href: "#work" },

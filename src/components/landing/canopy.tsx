@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import type { CanopySeason } from "@/src/types/portfolio-types"
-import { LAYERS, SEASONS, SKIES } from "@/src/data/studio-landing"
+import { LAYERS, SEASONS, SKIES } from "@/src/data/landing-defaults"
 
 export { SEASONS }
 

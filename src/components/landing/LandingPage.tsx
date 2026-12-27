@@ -1,57 +1,47 @@
 "use client"
 
 import * as React from "react"
-import { SEASONS, type CanopyPalette } from "./studio-landing/canopy"
-import { animateQuoteReveal, setupStudioLandingMotion } from "@/src/lib/motion"
-import {
-  DEFAULT_FOOTER,
-  DEFAULT_LOGOS,
-  DEFAULT_STATS,
-} from "@/src/data/studio-landing"
-import { isEmail, readScheme } from "@/src/utils/studio-landing"
-import landingPhoto from "../assets/hero.avif"
-import NavigationSection from "./sections/NavigationSection"
-import HeroSection from "./sections/HeroSection"
-import ManifestoSection from "./sections/ManifestoSection"
-import ServiceSection from "./sections/ServiceSection"
-import WorkSection from "./sections/WorkSection"
-import ProcessSection from "./sections/ProcessSection"
-import QuoteSection from "./sections/QuoteSection"
-import PricingSection from "./sections/PricingSection"
-import Faq from "./sections/Faq"
-import FinaleSection from "./sections/FinaleSection"
-import FooterSection from "./sections/FooterSection"
-import { useLiquidNotification } from "./ui/liquid-glass-notification"
-import "../styles/studio-landing.css"
+import { SEASONS, type CanopyPalette } from "./canopy"
+import { animateQuoteReveal, setupLandingPageMotion } from "@/src/lib/motion"
+import { DEFAULT_LOGOS, DEFAULT_STATS } from "@/src/data/landing-defaults"
+import { isEmail, readScheme } from "@/src/utils/landing-utils"
+import landingPhoto from "../../assets/hero.avif"
+import HeroSection from "../sections/HeroSection"
+import ManifestoSection from "../sections/ManifestoSection"
+import ServiceSection from "../sections/ServiceSection"
+import WorkSection from "../sections/WorkSection"
+import ProcessSection from "../sections/ProcessSection"
+import QuoteSection from "../sections/QuoteSection"
+import PricingSection from "../sections/PricingSection"
+import Faq from "../sections/Faq"
+import FinaleSection from "../sections/FinaleSection"
+import { useLiquidNotification } from "../ui/liquid-glass-notification"
+import { copyEmail } from "@/src/utils/copyEmail"
+import "../../styles/landing.css"
 import type {
   BrandLogo,
-  StudioLandingProps,
+  LandingPageProps,
 } from "@/src/types/portfolio-types"
 
 export type {
   CaseStudy,
   FaqItem,
-  StudioLink,
+  LandingLink,
   BrandLogo,
   BrandMark,
   PricingPlan,
   Testimonial,
   CanopySeason,
-  StudioService,
+  LandingService,
   ServiceArtwork,
-  StudioStat,
+  LandingStat,
   ProcessStep,
-  StudioLandingProps,
+  LandingPageProps,
 } from "@/src/types/portfolio-types"
 
 const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
-
-/* ------------------------------------------------------------------ canvas */
-
-/* ------------------------------------------------------------- the page */
-
-export default function StudioLanding({
+export default function LandingPage({
   brand = "Elsewhere Egypt",
   links = [],
   status = null,
@@ -66,7 +56,6 @@ export default function StudioLanding({
   pricing,
   faq,
   cta = null,
-  footer = DEFAULT_FOOTER,
   email = "hello@elsewhereegypt.com",
   newsletter = false,
   currency = "$",
@@ -79,7 +68,7 @@ export default function StudioLanding({
   onSubscribe,
   height = "100svh",
   className = "",
-}: StudioLandingProps) {
+}: LandingPageProps) {
   const notify = useLiquidNotification()
   const uid = "ovs" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
   const root = React.useRef(null as HTMLDivElement | null)
@@ -91,18 +80,11 @@ export default function StudioLanding({
   const pc = pricing ?? null
   const fq = faq ?? null
 
-	const ft = footer === null ? null : {
-    columns: footer?.columns || DEFAULT_FOOTER.columns,
-    city: footer?.city || DEFAULT_FOOTER.city,
-    timeZone: footer?.timeZone || DEFAULT_FOOTER.timeZone,
-    note: footer?.note || DEFAULT_FOOTER.note,
-  }
   const pal = SEASONS[season] || SEASONS.summer
 
   const [scheme, setScheme] = React.useState("light" as "light" | "dark")
   const [override, setOverride] = React.useState(null as null | "light" | "dark")
   const [still, setStill] = React.useState(false)
-  const [menu, setMenu] = React.useState(false)
   const [photoFail, setPhotoFail] = React.useState(false)
   const usePhoto = !!photo && !photoFail
   const [active, setActive] = React.useState("")
@@ -143,7 +125,6 @@ export default function StudioLanding({
     const el = root.current?.querySelector('[data-sec="' + href.slice(1) + '"]')
     if (!el) return
     e?.preventDefault()
-    setMenu(false)
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
   }, [])
@@ -184,37 +165,9 @@ export default function StudioLanding({
     }
   }, [])
 
-  // phone menu: Escape closes, focus moves in and comes back
-  const menuBtn = React.useRef(null as HTMLButtonElement | null)
-  const sheet = React.useRef(null as HTMLDivElement | null)
-  React.useEffect(() => {
-    if (!menu) return
-    const first = sheet.current?.querySelector("a,button") as HTMLElement | null
-    first?.focus()
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenu(false)
-        menuBtn.current?.focus()
-      }
-      if (e.key === "Tab" && sheet.current) {
-        const f = Array.from(sheet.current.querySelectorAll("a,button")) as HTMLElement[]
-        if (!f.length) return
-        if (e.shiftKey && document.activeElement === f[0]) {
-          e.preventDefault()
-          f[f.length - 1].focus()
-        } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) {
-          e.preventDefault()
-          f[0].focus()
-        }
-      }
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [menu])
-
   // Rebuild the storyboard only when the photo falls back to the generated canopy.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useIso(() => setupStudioLandingMotion(root.current, { heroIn, heroReady, gust, setCaseIdx }), [usePhoto])
+  useIso(() => setupLandingPageMotion(root.current, { heroIn, heroReady, gust, setCaseIdx }), [usePhoto])
 
   const onHeroReady = React.useCallback(() => {
     heroReady.current = true
@@ -226,17 +179,7 @@ export default function StudioLanding({
     return animateQuoteReveal(root.current)
   }, [quote, still])
 
-  const copyEmail = async () => {
-    try {
-      if (!navigator.clipboard) throw new Error("Clipboard unavailable")
-      await navigator.clipboard.writeText(email)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2200)
-      notify({ title: "Email copied", message: `${email} is ready to paste into your email app.` })
-    } catch {
-      notify({ title: "Couldn’t copy email", message: `Copy ${email} from the address shown on the page.` })
-    }
-  }
+  const handleCopyEmail = () => copyEmail(email, setCopied, notify)
 
   const subscribe = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -266,19 +209,18 @@ export default function StudioLanding({
 
   const sectionProps = {
     root, uid, className, style, scheme, season, usePhoto, brand, links, status,
-    hero: { ...H, words }, logos, themeToggle, setOverride, menuBtn, menu, setMenu, sheet, go, book, still, gust, photo, seed,
+    hero: { ...H, words }, logos, themeToggle, setOverride, go, book, still, gust, photo, seed,
     onHeroReady, setPhotoFail, palette: pal, active, manifesto, stats, services: svc, serviceItems: svc?.items || [],
     serviceHover: svcHover, setServiceHover: setSvcHover, serviceOpen: svcOpen, setServiceOpen: setSvcOpen,
     work: wk, caseIndex: caseIdx, process: pr, currentQuote: curQuote, quotes: qs,
     quoteIndex: quote, setQuoteIndex: setQuote, quotePaused, setQuotePaused, pricing: pc, quarterly, setQuarterly, currency,
-    faq: fq, faqOpen, setFaqOpen, cta, hasBookingHandler: !!onBook, email, copied, copyEmail, newsletter, subscribe,
-    mail, setMail, mailState, setMailState, footer: ft,
+    faq: fq, faqOpen, setFaqOpen, cta, hasBookingHandler: !!onBook, email, copied, copyEmail: handleCopyEmail, newsletter, subscribe,
+    mail, setMail, mailState, setMailState,
   }
 
   return (
-    <div ref={root} className={"ovs-root " + className} data-scheme={scheme} data-season={season} data-photo={usePhoto ? "" : undefined} data-menu={menu ? "" : undefined} style={style}>
+    <div ref={root} className={"ovs-root " + className} data-scheme={scheme} data-season={season} data-photo={usePhoto ? "" : undefined} style={style}>
       <a className="ovs-skip" href={"#" + uid + "main"}>Skip to content</a>
-      <NavigationSection {...sectionProps} />
       <main id={uid + "main"}>
         <HeroSection {...sectionProps} />
         <ManifestoSection {...sectionProps} />
@@ -290,7 +232,6 @@ export default function StudioLanding({
         <Faq {...sectionProps} />
         <FinaleSection {...sectionProps} />
       </main>
-      <FooterSection {...sectionProps} />
     </div>
   )
 }

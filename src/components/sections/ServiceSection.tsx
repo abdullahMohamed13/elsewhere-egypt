@@ -1,14 +1,10 @@
 "use client";
 
-import {
-	Kicker,
-	ServiceArt,
-	Split,
-} from "@/src/components/studio-landing/visuals";
-import type { StudioLandingSectionsProps } from "@/src/types/landing-section-props";
+import { Kicker, ServiceArt, Split } from "@/src/components/landing/visuals";
+import type { PageSectionProps } from "@/src/types/page-section-props";
 
 type Props = Pick<
-	StudioLandingSectionsProps,
+	PageSectionProps,
 	| "services"
 	| "serviceItems"
 	| "serviceHover"

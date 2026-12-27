@@ -44,6 +44,7 @@ export default function WorkSection(props: Props) {
 			{wk ? (
 				<section
 					className="ovs-work"
+					id="work"
 					data-work
 					data-sec="work"
 					aria-labelledby={uid + "wk"}

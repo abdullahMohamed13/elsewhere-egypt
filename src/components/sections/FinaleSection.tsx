@@ -44,6 +44,7 @@ export default function FinaleSection(props: Props) {
 			{cta ? (
 				<section
 					className="ovs-fin"
+					id="contact"
 					data-fin
 					data-sec="contact"
 					aria-labelledby={uid + "cta"}

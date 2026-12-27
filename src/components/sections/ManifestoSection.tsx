@@ -15,6 +15,7 @@ export default function ManifestoSection(props: Props) {
 			{manifesto ? (
 				<section
 					className="ovs-sec ovs-manifesto"
+					id="about"
 					data-sec="about"
 					aria-label="About"
 				>

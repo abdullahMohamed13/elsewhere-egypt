@@ -313,6 +313,9 @@
 .ovs-sheet .ovs-btn-dark {
 	color: #fff;
 }
+.ovs-sheet .ovs-btn-dark > span {
+	color: #fff;
+}
 @keyframes ovs-in {
 	from {
 		opacity: 0;

@@ -16,6 +16,7 @@ export default function Faq(props: Props) {
 			{fq ? (
 				<section
 					className="ovs-sec ovs-faq"
+					id="faq"
 					data-sec="faq"
 					aria-labelledby={uid + "fq"}
 				>

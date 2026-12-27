@@ -12,6 +12,7 @@ export default function ProcessSection(props: Props) {
 			{pr ? (
 				<section
 					className="ovs-sec ovs-process"
+					id="process"
 					data-process
 					data-sec="process"
 					aria-labelledby={uid + "pr"}

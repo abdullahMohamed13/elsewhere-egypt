@@ -46,6 +46,7 @@ export default function HeroSection(props: Props) {
 		<>
 			<section
 				className="ovs-hero"
+				id="top"
 				data-hero
 				data-sec="top"
 				aria-label="Introduction"

@@ -29,6 +29,7 @@ export default function ServiceSection(props: Props) {
 			{svc ? (
 				<section
 					className="ovs-sec ovs-services"
+					id="services"
 					data-sec="services"
 					aria-labelledby={uid + "svc"}
 				>

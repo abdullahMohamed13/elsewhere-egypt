@@ -62,6 +62,7 @@ export default function PricingSection(props: Props) {
 			{pc ? (
 				<section
 					className="ovs-sec ovs-pricing"
+					id="pricing"
 					data-sec="pricing"
 					aria-labelledby={uid + "pc"}
 				>

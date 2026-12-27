@@ -634,7 +634,8 @@
 	margin: -0.04em 0 -0.1em;
 }
 .ovs-line:last-child {
-	width: max-content;
+	/* the morph word animates its width in JS, so shrink-wrap and re-center the whole line every frame */
+	width: fit-content;
 	max-width: 100%;
 	margin-inline: auto;
 }
@@ -644,6 +645,7 @@
 }
 .ovs-line:last-child > span {
 	max-width: 100%;
+	text-align: center;
 }
 .ovs-morph {
 	display: inline-block;
@@ -666,6 +668,7 @@
 	position: absolute;
 	display: inline-flex;
 	flex-direction: column;
+	align-items: flex-start;
 	left: 0;
 	top: 0;
 	visibility: hidden;

@@ -6,6 +6,7 @@ import BookingDialog from "@/src/components/booking-dialog";
 import Footer from "./Footer";
 import Navigation from "./Navigation";
 import { LiquidNotification } from "@/src/components/ui/liquid-glass-notification";
+import ScrollToTop from "@/src/components/ui/scroll-to-top";
 
 const BookingContext = React.createContext<((from: string) => void) | null>(
 	null,
@@ -63,9 +64,10 @@ export default function SiteLayout({
 					{children}
 					<Footer
 						brand={landingContent.brand || "Elsewhere Egypt"}
-						email={landingContent.email || "hello@elsewhereegypt.com"}
+						email={landingContent.email || ""}
 						footer={landingContent.footer ?? null}
 					/>
+					<ScrollToTop />
 				</div>
 				<BookingDialog open={bookingOpen} onOpenChange={setBookingOpen} />
 			</BookingContext.Provider>

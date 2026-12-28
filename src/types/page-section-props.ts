@@ -44,9 +44,7 @@ type FaqSectionData = {
 	items: FaqItem[];
 };
 type FooterSectionData = {
-	columns: { title: string; links: LandingLink[] }[];
-	city: string;
-	timeZone: string;
+	columns: { title: string; links: LandingLink[]; timeZone?: string }[];
 	note: string;
 };
 type HeroContentData = {

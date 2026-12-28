@@ -1,8 +1,13 @@
-import Clock from "@/src/utils/Clock";
+import Clock from "@/src/components/ui/Clock";
 import type { LandingPageProps } from "@/src/types/portfolio-types";
-import { Clock1, Clock10 } from "lucide-react";
+import { CONTACT_WHATSAPP } from "../../../site-config";
+import { Clock1 } from "lucide-react";
 
 type FooterData = NonNullable<LandingPageProps["footer"]>;
+
+const WHATSAPP_MESSAGE =
+	"Hi Abdallah. I saw your Elsewhere-Egypt website and wanted to reach out.";
+const WHATSAPP_HREF = `https://wa.me/${CONTACT_WHATSAPP.replace(/\D/g, "")}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
 export default function Footer({
 	brand,
@@ -15,8 +20,6 @@ export default function Footer({
 }) {
 	if (!footer) return null;
 	const columns = footer.columns ?? [];
-	const city = footer.city ?? "Cairo, Egypt";
-	const timeZone = footer.timeZone ?? "Africa/Cairo";
 	const note = footer.note ?? "";
 	const shortBrand = brand.replace(/ Egypt$/, "");
 	return (
@@ -24,30 +27,39 @@ export default function Footer({
 			<div className="ovs-wrap">
 				<div className="ovs-foot-top ovs-foot-top-simple">
 					<div className="ovs-foot-cols">
-						{columns.map((column) => (
+						{columns.map((column) => {
+							const links =
+								column.title === "Dev info"
+									? [
+											...(column.links ?? []),
+											{ label: "WhatsApp", href: WHATSAPP_HREF },
+										]
+									: (column.links ?? []);
+							return (
 							<div key={column.title}>
 								<p>{column.title}</p>
 								<ul>
-									{(column.links ?? []).map((link) => (
+									{column.timeZone ? (
+										<li className="ovs-clock">
+											<Clock1 />
+											<Clock timeZone={column.timeZone} />
+										</li>
+									) : null}
+									{links.map((link) => (
 										<li key={link.label}>
-											<a href={link.href || "#"}>{link.label}</a>
+											{link.href === "#contact" ? (
+												<a href={`mailto:${email}`}>{link.label}</a>
+											) : link.href ? (
+												<a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel={link.href.startsWith("http") ? "noreferrer" : undefined}>{link.label}</a>
+											) : (
+												<span>{link.label}</span>
+											)}
 										</li>
 									))}
 								</ul>
 							</div>
-						))}
-						<div>
-							<p>{city}</p>
-							<ul>
-								<li className="ovs-clock">
-									<Clock1 />
-									<Clock timeZone={timeZone} />
-								</li>
-								<li>
-									<a href={`mailto:${email}`}>{email}</a>
-								</li>
-							</ul>
-						</div>
+							);
+						})}
 					</div>
 				</div>
 			</div>
@@ -61,20 +73,6 @@ export default function Footer({
 					© {new Date().getFullYear()} {brand}
 				</span>
 				<span>{note}</span>
-				<button
-					type="button"
-					className="ovs-top underline"
-					onClick={() =>
-						window.scrollTo({
-							top: 0,
-							behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-								? "auto"
-								: "smooth",
-						})
-					}
-				>
-					Back to top
-				</button>
 			</div>
 		</footer>
 	);

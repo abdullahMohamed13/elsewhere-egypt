@@ -34,7 +34,10 @@ export type CaseStudy = {
 	metric: string;
 	metricLabel: string;
 	/** Optional local or remote image for the journey card. */
-	image?: import("next/image").ImageProps["src"];
+	image?: string;
+	imageAlt?: string;
+	imageWidth?: number;
+	imageHeight?: number;
 	/** Two colours for the card's backdrop. */
 	tint?: [string, string];
 	href?: string;
@@ -74,7 +77,7 @@ export type CanopySeason = "summer" | "autumn" | "blossom";
 
 export interface LandingPageProps {
 	brand?: string;
-	/** In-page links. "#work", "#services", "#process", "#pricing", "#faq" and "#contact" scroll within the page. */
+	/** In-page links. "#work", "#services", "#process", "#pricing" and "#faq" scroll within the page. */
 	links?: LandingLink[];
 	/** The small pill above the headline. `null` hides it. */
 	status?: string | null;
@@ -122,9 +125,7 @@ export interface LandingPageProps {
 	} | null;
 	cta?: { title?: string; text?: string; button?: string } | null;
 	footer?: {
-		columns?: { title: string; links: LandingLink[] }[];
-		city?: string;
-		timeZone?: string;
+		columns?: { title: string; links: LandingLink[]; timeZone?: string }[];
 		note?: string;
 	} | null;
 	/** Hide the signup form when the site has no mailing-list service. */

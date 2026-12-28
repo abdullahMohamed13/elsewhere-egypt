@@ -17,7 +17,7 @@ import Faq from "../sections/Faq"
 import FinaleSection from "../sections/FinaleSection"
 import { useLiquidNotification } from "../ui/liquid-glass-notification"
 import { copyEmail } from "@/src/utils/copyEmail"
-import "../../styles/landing.css"
+import { CONTACT_EMAIL } from "../../../site-config"
 import type {
   BrandLogo,
   LandingPageProps,
@@ -56,7 +56,7 @@ export default function LandingPage({
   pricing,
   faq,
   cta = null,
-  email = "hello@elsewhereegypt.com",
+  email = CONTACT_EMAIL,
   newsletter = false,
   currency = "$",
   season = "summer",
@@ -122,7 +122,7 @@ export default function LandingPage({
 
   const go = React.useCallback((href?: string) => (e?: React.MouseEvent) => {
     if (!href || !href.startsWith("#") || href.length < 2) return
-    const el = root.current?.querySelector('[data-sec="' + href.slice(1) + '"]')
+    const el = root.current?.querySelector('[data-sec="' + href.slice(1) + '"]') || document.getElementById(href.slice(1))
     if (!el) return
     e?.preventDefault()
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches

@@ -4,6 +4,7 @@ import { plans } from "./pricing";
 import { processSteps } from "./process";
 import { projects } from "./projects";
 import { services } from "./services";
+import { CONTACT_EMAIL } from "../../site-config";
 
 export const landingContent: Omit<LandingPageProps, "onBook"> = {
 	brand: "Elsewhere Egypt",
@@ -22,6 +23,7 @@ export const landingContent: Omit<LandingPageProps, "onBook"> = {
 		words: ["closer", "richer", "warmer", "wilder"],
 		tail: "than you imagined.",
 		trusted: "Small groups · Local hosts · Thoughtful routes",
+		cue: "Scroll to explore",
 	},
 	logos: [
 		{ name: "Culture", mark: "leaf", type: "serif" },
@@ -32,7 +34,7 @@ export const landingContent: Omit<LandingPageProps, "onBook"> = {
 	newsletter: false,
 	manifesto: {
 		kicker: "A different way to see Egypt",
-		text: "Egypt is more than its familiar landmarks. We make room for the stories, [route] tables, landscapes and everyday encounters that bring a place into focus.",
+		text: "Egypt is more than its familiar landmarks. We make room for the stories, tables, landscapes and everyday encounters that bring a place into focus.",
 	},
 	stats: null,
 	services: {
@@ -71,7 +73,7 @@ export const landingContent: Omit<LandingPageProps, "onBook"> = {
 		text: "Tell us what you’re curious about, and we’ll share the journeys taking shape.",
 		button: "Plan your journey",
 	},
-	email: "hello@elsewhereegypt.com",
+	email: CONTACT_EMAIL,
 	currency: "EGP ",
 	theme: "light",
 	themeToggle: false,
@@ -92,9 +94,20 @@ export const landingContent: Omit<LandingPageProps, "onBook"> = {
 					{ label: "Travel questions", href: "#faq" },
 				],
 			},
+			{
+				title: "Dev info",
+				links: [
+					{ label: "Built by Abdallah Aziz" },
+					{ label: "More work", href: "https://abdallahaziz.is-a.dev" },
+					{ label: "GitHub", href: "https://github.com/abdullahMohamed13" },
+				],
+			},
+			{
+				title: "Cairo, Egypt",
+				timeZone: "Africa/Cairo",
+				links: [{ label: CONTACT_EMAIL, href: "#contact" }],
+			},
 		],
-		city: "Cairo, Egypt",
-		timeZone: "Africa/Cairo",
 		note: "See Egypt from somewhere else.",
 	},
 };

@@ -17,10 +17,8 @@ export const DEFAULT_FOOTER = {
   columns: [
     { title: "Explore", links: [{ label: "Journeys", href: "#work" }, { label: "Ways to explore", href: "#services" }, { label: "How it works", href: "#process" }, { label: "Packages", href: "#pricing" }] },
     { title: "Plan", links: [{ label: "About us", href: "#about" }, { label: "Travel questions", href: "#faq" }, { label: "Get in touch", href: "#contact" }] },
-    { title: "Elsewhere Egypt", links: [{ label: "Cairo, Egypt" }, { label: "Local hosts" }, { label: "Small groups" }] },
+    { title: "Cairo, Egypt", timeZone: "Africa/Cairo", links: [{ label: "Get in touch", href: "#contact" }, { label: "Local hosts" }, { label: "Small groups" }] },
   ],
-  city: "Cairo, Egypt",
-  timeZone: "Africa/Cairo",
   note: "See Egypt from somewhere else.",
 }
 

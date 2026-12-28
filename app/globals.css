@@ -3,6 +3,25 @@
 @import "shadcn/tailwind.css";
 @import "../src/styles/booking.css";
 @import "../src/styles/liquid-notification.css";
+@import "../src/styles/landing.css";
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/fonts/BodoniModa-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda Fallback";
+  src: local("Georgia"), local("Liberation Serif"), local("Times New Roman");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 114.5%;
+  ascent-override: 112.5%;
+  descent-override: 40%;
+  line-gap-override: 0%;
+}
 
 @custom-variant dark (&:is(.dark *));
 

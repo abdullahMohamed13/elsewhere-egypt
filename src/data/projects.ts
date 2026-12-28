@@ -1,9 +1,4 @@
 import type { CaseStudy } from "@/src/types/portfolio-types";
-import alexImage from "@/src/assets/alex.jpg";
-import nileImage from "@/src/assets/nile.jpg";
-import siwaImage from "@/src/assets/siwa.jpg";
-import desertImage from "@/src/assets/desert.jpeg";
-
 export const projects: CaseStudy[] = [
 	{
 		client: "Hidden Siwa",
@@ -11,7 +6,10 @@ export const projects: CaseStudy[] = [
 		title: "Palm groves, salt lakes and the stories of an oasis.",
 		metric: "01",
 		metricLabel: "Small-group escape",
-		image: siwaImage,
+		image: "/images/siwa-960.webp",
+		imageAlt: "Palm grove and oasis settlement beneath a broad blue sky in Siwa.",
+		imageWidth: 1600,
+		imageHeight: 2390,
 		tint: ["#d8e2d0", "#879b70"],
 	},
 	{
@@ -20,7 +18,10 @@ export const projects: CaseStudy[] = [
 		title: "A slower route through riverside towns and everyday life.",
 		metric: "02",
 		metricLabel: "Nile journey",
-		image: nileImage,
+		image: "/images/nile-960.webp",
+		imageAlt: "A boat crossing the Nile beside riverside homes under a pale open sky.",
+		imageWidth: 1600,
+		imageHeight: 900,
 		tint: ["#ead8c0", "#bd865a"],
 	},
 	{
@@ -29,7 +30,10 @@ export const projects: CaseStudy[] = [
 		title: "Open horizons, campfire cooking and a night under the stars.",
 		metric: "03",
 		metricLabel: "Desert experience",
-		image: desertImage,
+		image: "/images/desert-960.webp",
+		imageAlt: "White desert rock formations beneath a warm, cloud-filled sunset sky.",
+		imageWidth: 1600,
+		imageHeight: 1066,
 		tint: ["#d4e0e2", "#7d9da0"],
 	},
 	{
@@ -38,7 +42,10 @@ export const projects: CaseStudy[] = [
 		title: "Meet the city through its kitchens, corners and conversations.",
 		metric: "04",
 		metricLabel: "City experience",
-		image: alexImage,
+		image: "/images/alex-960.webp",
+		imageAlt: "Alexandria's Mediterranean shoreline, beach umbrellas and waterfront buildings.",
+		imageWidth: 1600,
+		imageHeight: 1066,
 		tint: ["#e5d9e3", "#ae8ca7"],
 	},
 ];

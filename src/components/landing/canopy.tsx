@@ -232,9 +232,11 @@ function gradePixel(px: number[], y: number, season: string, dark: boolean) {
   let sa = mx === 0 ? 0 : d / mx
   let v = mx
   if (season === "autumn") {
-    h -= 0.085 * leaf
-    sa = Math.min(1, sa * (1 + 0.3 * leaf))
-    v = Math.min(1, v * (1 + 0.04 * leaf))
+    // Warm only the greens (fields, leaves) so desert stone and balloons keep their colour.
+    const foliage = leaf * clamp(1 - Math.abs(h - 0.3) / 0.18, 0, 1)
+    h -= 0.085 * foliage
+    sa = Math.min(1, sa * (1 + 0.3 * foliage))
+    v = Math.min(1, v * (1 + 0.04 * foliage))
   } else if (season === "blossom") {
     h = lerp(h, 0.94, 0.9 * leaf)
     sa *= 1 - 0.38 * leaf
@@ -482,57 +484,53 @@ export function Canopy({ seed, scheme, palette, lazy, onReady, className }: Cano
 
 type PhotoProps = {
   src: string
+  alt: string
+  srcSet?: string
+  loading?: "eager" | "lazy"
   season: CanopySeason
   scheme: "light" | "dark"
-  /** Turn the photo upside down (looking up, any way round is still the sky). */
+  /** Turn the photo upside down. */
   turn?: boolean
   onReady?: () => void
   onFail?: () => void
 }
 
 /**
- * The real canopy: one photo, graded per season and scheme in canvas, plus a
- * soft-focus copy of its rim that rushes past when you rise through it. On a
- * portrait screen the photo is turned a quarter, so a phone gets a full ring
- * of trees instead of a slice of one.
+ * The real hero photo: one image, graded per season and scheme in canvas, plus
+ * a soft-focus copy of its rim that rushes past as you rise through the scene.
  */
-export function PhotoCanopy({ src, season, scheme, turn, onReady, onFail }: PhotoProps) {
+export function PhotoCanopy({ src, alt, srcSet, loading = "eager", season, scheme, turn, onReady, onFail }: PhotoProps) {
   const box = React.useRef(null as HTMLDivElement | null)
   const base = React.useRef(null as HTMLCanvasElement | null)
   const fore = React.useRef(null as HTMLCanvasElement | null)
   const cbs = React.useRef({ onReady, onFail })
   cbs.current = { onReady, onFail }
-  const [portrait, setPortrait] = React.useState(false)
 
   React.useEffect(() => {
     const el = box.current
     if (!el) return
-    const ro = new ResizeObserver(() => setPortrait(el.clientHeight > el.clientWidth * 1.05))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-
-  React.useEffect(() => {
     let alive = true
     const img = document.createElement("img")
+    img.width = 2880
+    img.height = 1620
     img.decoding = "async"
+    img.fetchPriority = loading === "eager" ? "high" : "auto"
+    img.loading = "eager"
+    img.sizes = "100vw"
+    if (srcSet) img.srcset = srcSet
     const paint = () => {
       const cv = base.current
       const fv = fore.current
       if (!cv || !fv) return
       const iw = img.naturalWidth
       const ih = img.naturalHeight
-      const W = portrait ? ih : iw
-      const H = portrait ? iw : ih
+      const W = iw
+      const H = ih
       cv.width = W
       cv.height = H
       const ctx = cv.getContext("2d", { willReadFrequently: true })
       if (!ctx) throw new Error("no 2d")
       ctx.save()
-      if (portrait) {
-        ctx.translate(W, 0)
-        ctx.rotate(Math.PI / 2)
-      }
       if (turn) {
         ctx.translate(iw, ih)
         ctx.rotate(Math.PI)
@@ -589,16 +587,34 @@ export function PhotoCanopy({ src, season, scheme, turn, onReady, onFail }: Phot
     img.onerror = () => {
       if (alive) cbs.current.onFail?.()
     }
-    img.src = src
+    let observer: IntersectionObserver | undefined
+    let requested = false
+    const load = () => {
+      if (requested) return
+      requested = true
+      img.src = src
+    }
+    if (loading === "lazy" && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer?.disconnect()
+          load()
+        }
+      }, { rootMargin: "240px 0px" })
+      observer.observe(el)
+    } else {
+      load()
+    }
     return () => {
       alive = false
+      observer?.disconnect()
       img.onload = null
       img.onerror = null
     }
-  }, [src, season, scheme, turn, portrait])
+  }, [src, srcSet, loading, season, scheme, turn])
 
   return (
-    <div ref={box} className="ovs-canopy ovs-photo" data-photo aria-hidden="true">
+    <div ref={box} className="ovs-canopy ovs-photo" data-photo role="img" aria-label={alt}>
       <div className="ovs-layer" data-layer={0}>
         <div className="ovs-zoom" data-zoom={0}>
           <div className="ovs-sway ovs-sway-p">

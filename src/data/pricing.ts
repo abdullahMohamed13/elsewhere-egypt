@@ -25,7 +25,6 @@ export const plans: PricingPlan[] = [
 		],
 		cta: "Explore Hidden Siwa",
 		featured: true,
-		badge: "A guest favourite",
 	},
 	{
 		name: "Made for your group",

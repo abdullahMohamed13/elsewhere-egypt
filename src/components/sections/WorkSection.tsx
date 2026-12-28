@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { Arrow, BrandMark } from "@/src/assets/icons";
 import { Kicker, Mark, Split } from "@/src/components/landing/visuals";
 import type { PageSectionProps } from "@/src/types/page-section-props";
@@ -13,24 +12,38 @@ type Props = Pick<
 
 function ProjectImage({
 	src,
+	alt,
+	width,
+	height,
 }: {
-	src: NonNullable<
-		NonNullable<PageSectionProps["work"]>["items"][number]["image"]
-	>;
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
 }) {
 	const [loaded, setLoaded] = React.useState(false);
+	const imageRef = React.useRef<HTMLImageElement>(null);
+	React.useEffect(() => {
+		const image = imageRef.current;
+		if (image?.complete && image.naturalWidth > 0) setLoaded(true);
+	}, [src]);
 
 	return (
 		<>
 			{!loaded ? (
 				<span className="ovs-card-image-skeleton" aria-hidden="true" />
 			) : null}
-			<Image
+			<img
+				ref={imageRef}
 				className={`ovs-card-image${loaded ? " is-loaded" : ""}`}
 				src={src}
-				alt=""
-				fill
-				sizes="(max-width: 760px) 100vw, 760px"
+				alt={alt}
+				srcSet={`${src.replace("960", "480")} 480w, ${src.replace("960", "720")} 720w, ${src} 960w, ${src.replace("960", "1600")} 1600w`}
+				sizes="(max-width: 760px) calc(100vw - 40px), 58vw"
+				width={width}
+				height={height}
+				loading="lazy"
+				decoding="async"
 				onLoad={() => setLoaded(true)}
 			/>
 		</>
@@ -81,13 +94,13 @@ export default function WorkSection(props: Props) {
 									}
 								>
 									<a
-										href={c.href || "#contact"}
-										onClick={c.href ? undefined : go("#contact")}
+							href={c.href || "#contact"}
+							onClick={c.href ? undefined : book("work")}
 										className="ovs-card-link"
 										aria-label={c.client + ": " + c.title}
 									>
 										<div className="ovs-card-art">
-											{c.image ? <ProjectImage src={c.image} /> : null}
+										{c.image ? <ProjectImage src={c.image} alt={c.imageAlt || c.title} width={c.imageWidth || 1600} height={c.imageHeight || 900} /> : null}
 										</div>
 										<div className="ovs-card-meta">
 											<p className="ovs-card-client">
@@ -106,7 +119,7 @@ export default function WorkSection(props: Props) {
 							))}
 							<article className="ovs-card ovs-card-next" data-card>
 								<a
-									href="#contact"
+					href="#contact"
 									onClick={book("work")}
 									className="ovs-card-link"
 								>

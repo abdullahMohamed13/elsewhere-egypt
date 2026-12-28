@@ -13,7 +13,7 @@
 		"Inter Display", "Inter", "SF Pro Display", -apple-system,
 		BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 	--ovs-serif:
-		"Bodoni Moda", "Didot", "Bodoni 72", "Playfair Display",
+		"Bodoni Moda", "Bodoni Moda Fallback", Didot, "Bodoni 72", "Playfair Display",
 		"Libre Caslon Display", "Times New Roman", "Liberation Serif", serif;
 	position: relative;
 	min-height: var(--ovs-h);
@@ -119,8 +119,9 @@
 /* nav */
 .ovs-nav {
 	position: sticky;
-	top: 0;
-	z-index: 60;
+	top: 14px;
+	z-index: 30;
+	isolation: isolate;
 	height: 84px;
 	margin-bottom: -84px;
 	display: flex;
@@ -129,6 +130,16 @@
 	transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 	pointer-events: none;
 }
+.ovs-root[data-menu] .ovs-nav {
+	z-index: 60;
+}
+.ovs-root[data-menu] .ovs-nav-in {
+	background: var(--ovs-paper);
+	border-color: var(--ovs-line);
+	color: var(--ovs-ink);
+	box-shadow: 0 10px 40px -18px rgba(10, 20, 8, 0.25);
+}
+.ovs-root [data-sec] { scroll-margin-top: 100px; }
 .ovs-nav-in {
 	pointer-events: auto;
 	width: 100%;
@@ -400,7 +411,7 @@
 /* hero */
 .ovs-hero {
 	position: relative;
-	height: calc(var(--ovs-h) * 2.3);
+	height: calc(var(--ovs-h) * 1.8);
 }
 .ovs-root[data-still] .ovs-hero {
 	height: auto;
@@ -615,13 +626,17 @@
 	}
 }
 .ovs-h1 {
+	font-family: var(--ovs-serif);
 	font-size: clamp(38px, 4.9vw, 82px);
 	line-height: 1.06;
 	letter-spacing: -0.04em;
-	font-weight: 500;
+	font-weight: 400;
 	width: 100%;
 	max-width: 100%;
 	text-shadow: 0 1px 24px rgba(255, 255, 255, 0.3);
+}
+.ovs-h1-sans {
+	font-family: var(--ovs-sans);
 }
 .ovs-root[data-scheme="dark"] .ovs-h1 {
 	text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
@@ -682,6 +697,9 @@
 }
 .ovs-trusted {
 	margin-top: clamp(24px, 3vw, 40px);
+	max-width: calc(100vw - 40px);
+	line-height: 1.5;
+	text-wrap: balance;
 	font-size: clamp(12.5px, 0.95vw, 14px);
 	font-weight: 500;
 	letter-spacing: -0.005em;
@@ -708,6 +726,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
+	white-space: nowrap;
 	font-size: clamp(16px, 1.5vw, 22px);
 	line-height: 1;
 	transition:
@@ -718,6 +737,7 @@
 .ovs-logo .ovs-svg {
 	height: 1.15em;
 	width: auto;
+	flex: none;
 }
 .ovs-logo-heavy {
 	font-weight: 700;
@@ -1770,6 +1790,8 @@
 	transform-style: preserve-3d;
 	overflow: hidden;
 }
+.ovs-plans { position: relative; z-index: 31; }
+.ovs-plan { position: relative; }
 .ovs-plan::before {
 	content: "";
 	position: absolute;
@@ -2006,7 +2028,6 @@
 	justify-content: center;
 	margin-top: 8px;
 }
-
 /* footer */
 .ovs-foot {
 	position: relative;
@@ -2086,9 +2107,11 @@
 	flex-direction: column;
 	gap: 9px;
 }
-.ovs-foot-cols a {
+.ovs-foot-cols a,
+.ovs-foot-cols li > span {
 	font-size: 15px;
 	position: relative;
+	display: inline-block;
 	background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
 	transition: background-size 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 	padding-bottom: 2px;
@@ -2149,20 +2172,110 @@
 	font-size: 13.5px;
 	color: rgba(237, 241, 230, 0.6);
 }
-.ovs-top {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	color: #edf1e6;
-	font-size: 13.5px;
+/* scroll to top */
+.ovs-top-progress {
+	position: fixed;
+	right: clamp(16px, 2.5vw, 28px);
+	bottom: clamp(16px, 2.5vw, 28px);
+	z-index: 45;
+	width: clamp(48px, 4vw, 56px);
+	height: clamp(48px, 4vw, 56px);
+	display: grid;
+	place-items: center;
+	border-radius: 999px;
+	background: #27272a;
+	color: #f5f5f6;
+	box-shadow:
+		0 12px 30px -8px rgba(0, 0, 0, 0.42),
+		0 2px 8px rgba(0, 0, 0, 0.2),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(14px) scale(0.88);
+	pointer-events: none;
+	transition:
+		opacity 0.35s ease,
+		transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+		background 0.3s ease,
+		visibility 0.35s;
 }
-.ovs-top .ovs-svg {
-	width: 14px;
-	height: 14px;
-	transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+.ovs-root .ovs-top-progress[data-show] {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	pointer-events: auto;
 }
-.ovs-top:hover .ovs-svg {
-	transform: translateY(-4px);
+.ovs-root .ovs-top-progress[data-show]:hover {
+	background: #323236;
+	transform: translateY(-2px);
+}
+.ovs-root .ovs-top-progress[data-show]:active {
+	transform: scale(0.95);
+}
+.ovs-root .ovs-top-progress:focus-visible {
+	border-radius: 999px;
+	outline: 2px solid #f5f5f6;
+	outline-offset: 4px;
+}
+.ovs-top-progress-ring {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+.ovs-top-progress-track,
+.ovs-top-progress-bar {
+	fill: none;
+	stroke-width: 2.6;
+}
+.ovs-top-progress-track {
+	stroke: rgba(245, 245, 246, 0.22);
+}
+.ovs-top-progress-bar {
+	stroke: #f5f5f6;
+	stroke-linecap: round;
+	opacity: 0;
+	transition:
+		stroke-dashoffset 0.08s linear,
+		opacity 0.2s ease;
+}
+.ovs-top-progress-icon {
+	position: relative;
+	width: 24px;
+	height: 24px;
+	transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ovs-top-progress:hover .ovs-top-progress-icon,
+.ovs-top-progress:focus-visible .ovs-top-progress-icon {
+	transform: translateY(-2px);
+}
+.ovs-top-progress-tip {
+	position: absolute;
+	top: 50%;
+	right: calc(100% + 12px);
+	padding: 8px 13px;
+	border-radius: 999px;
+	background: #27272a;
+	color: #f5f5f6;
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+	box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
+	opacity: 0;
+	transform: translate(6px, -50%);
+	pointer-events: none;
+	transition:
+		opacity 0.25s ease,
+		transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ovs-top-progress:hover .ovs-top-progress-tip,
+.ovs-top-progress:focus-visible .ovs-top-progress-tip {
+	opacity: 1;
+	transform: translate(0, -50%);
 }
 
 /* responsive */
@@ -2196,6 +2309,10 @@
 	.ovs-svc-body {
 		grid-template-columns: 44px 1fr;
 	}
+}
+@media (max-width: 560px) {
+	.ovs-logo-row { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: 24px; }
+	.ovs-logos { width: 100%; }
 }
 @media (max-width: 820px) {
 	.ovs-proc-grid {
@@ -2271,7 +2388,11 @@
 	.ovs-svc-t,
 	.ovs-seg-pill,
 	.ovs-nav,
-	.ovs-card-image {
+	.ovs-card-image,
+	.ovs-top-progress,
+	.ovs-top-progress-bar,
+	.ovs-top-progress-icon,
+	.ovs-top-progress-tip {
 		transition: none;
 	}
 }

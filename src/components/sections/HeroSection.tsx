@@ -64,6 +64,7 @@ export default function HeroSection(props: Props) {
 							src={photo as string}
 							season={season}
 							scheme={scheme}
+							alt="Hot air balloons floating over the green fields and desert cliffs of Luxor, Egypt."
 							onReady={onHeroReady}
 							onFail={() => setPhotoFail(true)}
 						/>
@@ -106,7 +107,7 @@ export default function HeroSection(props: Props) {
 						{status ? <p className="ovs-status">{status}</p> : null}
 						<h1 className="ovs-h1">
 							<span className="ovs-line">
-								<span>{H.lead}</span>
+								<span className="ovs-h1-sans">{H.lead}</span>
 							</span>
 							<span className="ovs-line">
 								<span>
@@ -114,7 +115,7 @@ export default function HeroSection(props: Props) {
 									<span aria-hidden="true">
 										<WordMorph words={words} still={still} />
 									</span>{" "}
-									{H.tail}
+									<span className="ovs-h1-sans">{H.tail}</span>
 								</span>
 							</span>
 						</h1>
@@ -137,12 +138,6 @@ export default function HeroSection(props: Props) {
 							</>
 						) : null}
 					</div>
-					{H.cue ? (
-						<a className="ovs-cue" href="#about" onClick={go("#about")}>
-							<span className="ovs-cue-line" />
-							{H.cue}
-						</a>
-					) : null}
 				</div>
 			</section>
 		</>

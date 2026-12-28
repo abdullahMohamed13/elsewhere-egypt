@@ -56,7 +56,8 @@ export default function FinaleSection(props: Props) {
 									src={photo as string}
 									season={season}
 									scheme={scheme}
-									turn
+									alt="Hot air balloons floating over the green fields and desert cliffs of Luxor, Egypt."
+									loading="lazy"
 								/>
 							) : (
 								<Canopy seed={seed + 31} scheme={scheme} palette={pal} lazy />
@@ -69,7 +70,7 @@ export default function FinaleSection(props: Props) {
 								<div className="ovs-fin-actions">
 									<Magnet
 										className="ovs-btn ovs-btn-dark ovs-btn-xl"
-										href={"mailto:" + email}
+										href="#contact"
 										onClick={hasBookingHandler ? book("finale") : undefined}
 									>
 										<span>{cta.button || ""}</span>

@@ -2,7 +2,6 @@
 
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { gsap } from "gsap";
-import Image from "next/image";
 import { Check } from "lucide-react";
 import { Calendar } from "./ui/calendar";
 import ProgressIndicator from "./ui/progress-indicator";
@@ -231,11 +230,15 @@ export default function BookingDialog({
 										>
 											<span className="booking-journey-image">
 												{project.image ? (
-													<Image
+												<img
 														src={project.image}
-														alt=""
-														fill
+													alt={project.imageAlt || project.client}
+														srcSet={`${project.image.replace("960", "480")} 480w, ${project.image.replace("960", "720")} 720w, ${project.image} 960w, ${project.image.replace("960", "1600")} 1600w`}
 														sizes="(max-width: 620px) 45vw, 280px"
+													width={project.imageWidth || 1600}
+													height={project.imageHeight || 900}
+													loading="lazy"
+													decoding="async"
 													/>
 												) : null}
 											</span>

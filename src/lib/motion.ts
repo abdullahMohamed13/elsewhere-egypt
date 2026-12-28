@@ -37,6 +37,7 @@ export function animatePriceValue(
 export function animateQuoteReveal(root: HTMLElement | null) {
 	if (!root) return;
 	const words = root.querySelectorAll("[data-quote] [data-qw]");
+	if (!words.length) return;
 	const tween = gsap.fromTo(
 		words,
 		{ yPercent: 110, opacity: 0 },
@@ -119,13 +120,15 @@ export function setupLandingPageMotion(
 
 				/* 1. arrival: words rise, then the trees close in around the sky */
 				const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-				intro
-					.fromTo(
-						q(".ovs-nav-in"),
+				const nav = document.querySelector(".ovs-nav-in");
+				if (nav)
+					intro.fromTo(
+						nav,
 						{ y: -28, autoAlpha: 0 },
 						{ y: 0, autoAlpha: 1, duration: 1.2 },
 						0.2,
-					)
+					);
+				intro
 					.fromTo(
 						q("[data-hero] .ovs-status"),
 						{ y: 16, autoAlpha: 0 },
@@ -273,15 +276,19 @@ export function setupLandingPageMotion(
 						},
 						0.05,
 					)
-					.to(q("[data-hero] .ovs-cue"), { autoAlpha: 0, duration: 0.1 }, 0)
-					.fromTo(
-						q("[data-hero] .ovs-veil"),
+					.to(q("[data-hero] .ovs-cue"), { autoAlpha: 0, duration: 0.1 }, 0);
+				const veil = q("[data-hero] .ovs-veil");
+				if (veil.length)
+					rise.fromTo(
+						veil,
 						{ yPercent: 50 },
 						{ yPercent: -50, ease: "power1.inOut", duration: 0.55 },
 						0.45,
-					)
-					.fromTo(
-						q("[data-hero] .ovs-above"),
+					);
+				const above = q("[data-hero] .ovs-above");
+				if (above.length)
+					rise.fromTo(
+						above,
 						{ autoAlpha: 0, y: 40 },
 						{ autoAlpha: 1, y: 0, duration: 0.25 },
 						0.62,
@@ -423,33 +430,36 @@ export function setupLandingPageMotion(
 				/* 4. manifesto reads itself in */
 				const man = q("[data-manifesto]")[0];
 				if (man) {
-					gsap.fromTo(
-						man.querySelectorAll("[data-mw]"),
-						{ opacity: 0.12 },
-						{
-							opacity: 1,
-							stagger: 0.08,
-							ease: "none",
-							scrollTrigger: {
-								trigger: man,
-								start: "top 78%",
-								end: "bottom 45%",
-								scrub: true,
+					gsap.utils.toArray<HTMLElement>(man.querySelectorAll("[data-mw]")).forEach((word) => {
+						gsap.fromTo(
+							word,
+							{ opacity: 0.2 },
+							{
+								opacity: 1,
+								ease: "none",
+								scrollTrigger: {
+									trigger: word,
+									start: "top 92%",
+									end: "top 62%",
+									scrub: true,
+								},
 							},
-						},
-					);
-					gsap.fromTo(
-						man.querySelectorAll(".ovs-pic"),
-						{ scale: 0, rotate: -12 },
-						{
-							scale: 1,
-							rotate: 0,
-							ease: "back.out(2)",
-							duration: 0.9,
-							stagger: 0.2,
-							scrollTrigger: { trigger: man, start: "top 60%", once: true },
-						},
-					);
+						);
+					});
+					const manifestoArt = man.querySelectorAll(".ovs-pic");
+					if (manifestoArt.length)
+						gsap.fromTo(
+							manifestoArt,
+							{ scale: 0, rotate: -12 },
+							{
+								scale: 1,
+								rotate: 0,
+								ease: "back.out(2)",
+								duration: 0.9,
+								stagger: 0.2,
+								scrollTrigger: { trigger: man, start: "top 60%", once: true },
+							},
+						);
 				}
 				q("[data-count]").forEach((el: Element) => {
 					const e = el as HTMLElement;

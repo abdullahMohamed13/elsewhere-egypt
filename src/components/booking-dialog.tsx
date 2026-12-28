@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { gsap } from "gsap";
 import { Check } from "lucide-react";
 import { Calendar } from "./ui/calendar";
+import ImageSkeleton from "./ui/image-skeleton";
 import ProgressIndicator from "./ui/progress-indicator";
 import {
 	Dialog,
@@ -30,6 +31,44 @@ const stepDescriptions = [
 	"Choose a date for a conversation about your trip.",
 	"Tell us who you are and where to reach you.",
 ] as const;
+
+function JourneyImage({
+	src,
+	alt,
+	width,
+	height,
+}: {
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
+}) {
+	const [loaded, setLoaded] = useState(false);
+	const imageRef = useRef<HTMLImageElement>(null);
+	useEffect(() => {
+		const image = imageRef.current;
+		if (image?.complete && image.naturalWidth > 0) setLoaded(true);
+	}, [src]);
+
+	return (
+		<>
+			{!loaded ? <ImageSkeleton /> : null}
+			<img
+				ref={imageRef}
+				className={loaded ? "is-loaded" : undefined}
+				src={src}
+				alt={alt}
+				srcSet={`${src.replace("960", "480")} 480w, ${src.replace("960", "720")} 720w, ${src} 960w, ${src.replace("960", "1600")} 1600w`}
+				sizes="(max-width: 620px) 45vw, 280px"
+				width={width}
+				height={height}
+				loading="lazy"
+				decoding="async"
+				onLoad={() => setLoaded(true)}
+			/>
+		</>
+	);
+}
 
 export default function BookingDialog({
 	open,
@@ -230,15 +269,11 @@ export default function BookingDialog({
 										>
 											<span className="booking-journey-image">
 												{project.image ? (
-												<img
+													<JourneyImage
 														src={project.image}
-													alt={project.imageAlt || project.client}
-														srcSet={`${project.image.replace("960", "480")} 480w, ${project.image.replace("960", "720")} 720w, ${project.image} 960w, ${project.image.replace("960", "1600")} 1600w`}
-														sizes="(max-width: 620px) 45vw, 280px"
-													width={project.imageWidth || 1600}
-													height={project.imageHeight || 900}
-													loading="lazy"
-													decoding="async"
+														alt={project.imageAlt || project.client}
+														width={project.imageWidth || 1600}
+														height={project.imageHeight || 900}
 													/>
 												) : null}
 											</span>

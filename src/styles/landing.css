@@ -1315,13 +1315,20 @@
 		opacity 0.35s ease,
 		transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.ovs-card-image-skeleton {
+.ovs-image-skeleton {
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
-	background: color-mix(in oklab, var(--t2) 65%, var(--ovs-card));
+	background: var(
+		--ovs-skeleton-bg,
+		color-mix(
+			in oklab,
+			var(--t2, #dfe6d4) 65%,
+			var(--ovs-card, #f5f2ea)
+		)
+	);
 }
-.ovs-card-image-skeleton::after {
+.ovs-image-skeleton::after {
 	position: absolute;
 	inset: 0;
 	content: "";
@@ -2375,7 +2382,7 @@
 	.ovs-plan-ring,
 	.ovs-cue-line::after,
 	.ovs-sheet a,
-	.ovs-card-image-skeleton::after {
+	.ovs-image-skeleton::after {
 		animation: none;
 	}
 	.ovs-dots i {

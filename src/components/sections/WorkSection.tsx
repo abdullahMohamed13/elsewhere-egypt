@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Arrow, BrandMark } from "@/src/assets/icons";
 import { Kicker, Mark, Split } from "@/src/components/landing/visuals";
+import ImageSkeleton from "@/src/components/ui/image-skeleton";
 import type { PageSectionProps } from "@/src/types/page-section-props";
 
 type Props = Pick<
@@ -30,9 +31,7 @@ function ProjectImage({
 
 	return (
 		<>
-			{!loaded ? (
-				<span className="ovs-card-image-skeleton" aria-hidden="true" />
-			) : null}
+			{!loaded ? <ImageSkeleton /> : null}
 			<img
 				ref={imageRef}
 				className={`ovs-card-image${loaded ? " is-loaded" : ""}`}
@@ -94,13 +93,20 @@ export default function WorkSection(props: Props) {
 									}
 								>
 									<a
-							href={c.href || "#contact"}
-							onClick={c.href ? undefined : book("work")}
+										href={c.href || "#contact"}
+										onClick={c.href ? undefined : book("work")}
 										className="ovs-card-link"
 										aria-label={c.client + ": " + c.title}
 									>
 										<div className="ovs-card-art">
-										{c.image ? <ProjectImage src={c.image} alt={c.imageAlt || c.title} width={c.imageWidth || 1600} height={c.imageHeight || 900} /> : null}
+											{c.image ? (
+												<ProjectImage
+													src={c.image}
+													alt={c.imageAlt || c.title}
+													width={c.imageWidth || 1600}
+													height={c.imageHeight || 900}
+												/>
+											) : null}
 										</div>
 										<div className="ovs-card-meta">
 											<p className="ovs-card-client">
@@ -119,7 +125,7 @@ export default function WorkSection(props: Props) {
 							))}
 							<article className="ovs-card ovs-card-next" data-card>
 								<a
-					href="#contact"
+									href="#contact"
 									onClick={book("work")}
 									className="ovs-card-link"
 								>

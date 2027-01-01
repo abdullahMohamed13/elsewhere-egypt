@@ -1,4 +1,4 @@
-// <!-- Concept project, designed as a portfolio piece; Elsewhere Egypt is not a trading business. -->
+// <!-- Concept project, designed as a portfolio piece; Misrat is not a trading business. -->
 import type { Metadata } from "next"
 import SiteLayout from "@/src/components/layout/SiteLayout"
 import heroPhoto from "../src/assets/hero.avif"
@@ -7,18 +7,18 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Elsewhere Egypt | Small-group journeys beyond the usual",
+  title: "Misrat مِصْرات | Small-group journeys beyond the usual",
   description:
-    "Elsewhere Egypt creates thoughtfully curated small-group journeys through Egypt, shaped by local culture, hidden destinations, food, nature and genuine encounters.",
+    "Misrat creates thoughtfully curated small-group journeys through Egypt, shaped by local culture, hidden destinations, food, nature and genuine encounters.",
   icons: {
     icon: "/favicon.ico?v=2",
     shortcut: "/favicon.ico?v=2",
   },
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: "Elsewhere Egypt | See Egypt from somewhere else",
+    title: "Misrat مِصْرات | See Egypt with Misrat",
     description: "Small-group journeys through Egypt, shaped by local culture, food, nature and the people who call it home.",
-    siteName: "Elsewhere Egypt",
+    siteName: "Misrat مِصْرات",
     type: "website",
     locale: "en_EG",
     url: SITE_URL,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Elsewhere Egypt | See Egypt from somewhere else",
+    title: "Misrat مِصْرات | See Egypt with Misrat",
     description: "Small-group journeys through Egypt, shaped by local culture, food, nature and the people who call it home.",
     images: [`${SITE_URL}/images/og-egypt.webp`],
   },

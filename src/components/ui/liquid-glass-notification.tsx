@@ -131,7 +131,7 @@ function NotificationCard({
         <div className="notification-icon"><NotificationBrandMark /></div>
         <div className="notification-content">
           <div className="notification-topline">
-            <span className="notification-app">Elsewhere Egypt</span>
+            <span className="notification-app">Misrat</span>
             <span className="notification-time">Now</span>
           </div>
           <h3 className="notification-title">{notification.title}</h3>

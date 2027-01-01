@@ -42,7 +42,7 @@ export type {
 const useIso = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
 export default function LandingPage({
-  brand = "Elsewhere Egypt",
+  brand = "Misrat",
   links = [],
   status = null,
   hero,

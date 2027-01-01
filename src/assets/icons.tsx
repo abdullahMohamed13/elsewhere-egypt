@@ -6,7 +6,7 @@ export function NotificationBrandMark() {
 			className="notification-logo"
 			viewBox="0 0 100 100"
 			role="img"
-			aria-label="Elsewhere Egypt"
+			aria-label="Misrat"
 		>
 			<rect width="100" height="100" rx="24" fill="#0b170e" />
 			<g fill="#f4f6f0">

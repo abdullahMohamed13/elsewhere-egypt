@@ -55,7 +55,7 @@ export default function SiteLayout({
 					}
 				>
 					<Navigation
-						brand={landingContent.brand || "Elsewhere Egypt"}
+						brand={landingContent.brand || "Misrat"}
 						links={landingContent.links || []}
 						menu={menu}
 						setMenu={setMenu}
@@ -63,7 +63,7 @@ export default function SiteLayout({
 					/>
 					{children}
 					<Footer
-						brand={landingContent.brand || "Elsewhere Egypt"}
+						brand={landingContent.brand || "Misrat"}
 						email={landingContent.email || ""}
 						footer={landingContent.footer ?? null}
 					/>

@@ -19,7 +19,7 @@ export const DEFAULT_FOOTER = {
     { title: "Plan", links: [{ label: "About us", href: "#about" }, { label: "Travel questions", href: "#faq" }, { label: "Get in touch", href: "#contact" }] },
     { title: "Cairo, Egypt", timeZone: "Africa/Cairo", links: [{ label: "Get in touch", href: "#contact" }, { label: "Local hosts" }, { label: "Small groups" }] },
   ],
-  note: "See Egypt from somewhere else.",
+  note: "See Egypt with Misrat.",
 }
 
 export const SEASONS = {

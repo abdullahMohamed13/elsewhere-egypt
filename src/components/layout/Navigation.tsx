@@ -49,6 +49,7 @@ export default function Navigation({
 					<a className="ovs-brand" href="#top" onClick={() => setMenu(false)}>
 						<BrandMark />
 						<span>{brand}</span>
+						<span lang="ar" dir="rtl">مِصْرات</span>
 					</a>
 					<nav className="ovs-links" aria-label="Main">
 						{links.map((link) => (

@@ -6,7 +6,7 @@ import { Clock1 } from "lucide-react";
 type FooterData = NonNullable<LandingPageProps["footer"]>;
 
 const WHATSAPP_MESSAGE =
-	"Hi Abdallah. I saw your Elsewhere-Egypt website and wanted to reach out.";
+	"Hi Abdallah. I saw your Misrat website and wanted to reach out.";
 const WHATSAPP_HREF = `https://wa.me/${CONTACT_WHATSAPP.replace(/\D/g, "")}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
 export default function Footer({
@@ -21,7 +21,7 @@ export default function Footer({
 	if (!footer) return null;
 	const columns = footer.columns ?? [];
 	const note = footer.note ?? "";
-	const shortBrand = brand.replace(/ Egypt$/, "");
+	const shortBrand = brand;
 	return (
 		<footer className="ovs-foot">
 			<div className="ovs-wrap">

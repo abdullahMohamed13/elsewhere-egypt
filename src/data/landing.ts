@@ -7,7 +7,7 @@ import { services } from "./services";
 import { CONTACT_EMAIL } from "../../site-config";
 
 export const landingContent: Omit<LandingPageProps, "onBook"> = {
-	brand: "Elsewhere Egypt",
+	brand: "Misrat",
 	links: [
 		{ label: "Journeys", href: "#work" },
 		{ label: "Ways to explore", href: "#services" },
@@ -47,7 +47,7 @@ export const landingContent: Omit<LandingPageProps, "onBook"> = {
 		kicker: "Journeys worth taking",
 		title: "A few ways to meet Egypt on its own terms.",
 		items: projects,
-		next: "Your next elsewhere",
+		next: "Your next journey",
 	},
 	process: {
 		kicker: "How we get there",
@@ -108,6 +108,6 @@ export const landingContent: Omit<LandingPageProps, "onBook"> = {
 				links: [{ label: CONTACT_EMAIL, href: "#contact" }],
 			},
 		],
-		note: "See Egypt from somewhere else.",
+		note: "See Egypt with Misrat.",
 	},
 };

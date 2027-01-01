@@ -1,6 +1,6 @@
-# Elsewhere Egypt
+# Misrat مِصْرات
 
-Elsewhere Egypt is a travel website for small-group journeys shaped by local hosts, culture, food, and nature. Visitors can explore journeys and packages, learn how trip planning works, and send an enquiry with a preferred date.
+Misrat is a travel website for small-group journeys shaped by local hosts, culture, food, and nature. Visitors can explore journeys and packages, learn how trip planning works, and send an enquiry with a preferred date.
 
 ## What's included
 

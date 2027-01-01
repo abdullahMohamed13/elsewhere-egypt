@@ -344,6 +344,10 @@
 		box-shadow 200ms;
 }
 
+.booking-journey:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
 .booking-journey:hover {
 	transform: translateY(-2px);
 	border-color: #879b70;

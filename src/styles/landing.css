@@ -1210,14 +1210,14 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	padding: 96px 0 40px;
+	padding: 80px 0 32px;
 }
 .ovs-work-head {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-end;
 	gap: 30px;
-	margin-bottom: clamp(30px, 4vw, 48px);
+	margin-bottom: clamp(24px, 3vw, 36px);
 }
 .ovs-work-head .ovs-h2 {
 	font-size: clamp(34px, 4.2vw, 62px);
@@ -1277,8 +1277,36 @@
 }
 .ovs-work[data-h] .ovs-card {
 	width: min(64vw, 760px);
-	height: min(calc(var(--ovs-h) - 370px), 540px);
-	min-height: 360px;
+	height: min(calc(var(--ovs-h) - 270px), 660px);
+	min-height: 420px;
+}
+@media (min-width: 820px) {
+	.ovs-work .ovs-work-meter {
+		display: flex;
+	}
+	.ovs-work .ovs-track {
+		flex-direction: row;
+		width: max-content;
+		padding-left: max(clamp(20px, 4vw, 48px), calc((100vw - 1240px) / 2 + 48px));
+		padding-right: clamp(20px, 4vw, 48px);
+	}
+	.ovs-work .ovs-card {
+		width: min(64vw, 760px);
+		height: min(calc(var(--ovs-h) - 270px), 660px);
+		min-height: 420px;
+	}
+	.ovs-work .ovs-card-next {
+		width: min(40vw, 440px);
+	}
+	.ovs-work:not([data-h]) .ovs-track {
+		width: 100%;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scrollbar-width: thin;
+	}
+	.ovs-work:not([data-h]) .ovs-card {
+		scroll-snap-align: start;
+	}
 }
 .ovs-card-link {
 	display: flex;
@@ -1289,7 +1317,7 @@
 .ovs-card-art {
 	position: relative;
 	flex: 1;
-	min-height: 260px;
+	min-height: 380px;
 	overflow: hidden;
 	background: radial-gradient(120% 90% at 80% 10%, var(--t1), var(--t2));
 	display: flex;
